@@ -284,9 +284,9 @@ const R=[['Paušál platformy',[[0,'len provízia'],[4378,'$199 mesačne'],[2134
 ['Jednorazovo na začiatku',['0','0',['nastavenie','často so špecialistom'],['nastavenie','často so špecialistom'],['vývoj appky','podľa rozsahu']]]];
 const tot=[0,1,2,3,4].map(i=>R.reduce((s,[,c])=>s+(Array.isArray(c[i])&&typeof c[i][0]==='number'?c[i][0]:typeof c[i]==='number'?c[i]:0),0));
 const cell=(v,i)=>{const[a,b]=Array.isArray(v)?v:[v,''];return `<td data-l="${CH[i]}"${i===4?' class="L"':''}>${typeof a==='number'?fmt(a):esc(a)}${b?`<small>${esc(b)}</small>`:''}</td>`};
-$('#cmp').innerHTML=R.map(([l,c])=>`<tr><td><b>${l}</b></td>${c.map(cell).join('')}</tr>`).join('')
+$('#cmp').innerHTML=`<tr class="tot" style="background:var(--card)"><td>Hrubé tržby mesačne<small>čo ti zaplatia predplatiteľky, ${n} × ${fmt(p)}</small></td>${tot.map((t,i)=>`<td data-l="${CH[i]}"${i===4?' class="L"':''}>${fmt(p*n)}</td>`).join('')}</tr>`+R.map(([l,c])=>`<tr><td><b>${l}</b></td>${c.map(cell).join('')}</tr>`).join('')
 +`<tr class="tot"><td>Spolu mesačne</td>${tot.map((t,i)=>`<td data-l="${CH[i]}"${i===4?' class="L"':''}>${fmt(t)}</td>`).join('')}</tr>`
-+`<tr class="dif"><td>Oproti vlastnej aplikácii</td>${tot.map((t,i)=>{const d=t-tot[4];return `<td data-l="${CH[i]}"${i===4?' class="L"':''}>${i===4?'–':`<span class="${d>0?'up':'dn'}">${d>0?'o '+fmt(d)+' viac':'o '+fmt(-d)+' menej'}</span>`}</td>`}).join('')}</tr>`;
++`<tr class="dif"><td>Oproti vlastnej aplikácii</td>${tot.map((t,i)=>{const d=t-tot[4];return `<td data-l="${CH[i]}"${i===4?' class="L"':''}>${i===4?'–':`<span class="${d>0?'up':'dn'}">${d>0?'o '+fmt(d)+' viac':'o '+fmt(-d)+' menej'}</span>`}</td>`}).join('')}</tr>`+`<tr class="tot"><td>Zostane ti z tržieb<small>hrubé tržby mínus platforma a poplatky</small></td>${tot.map((t,i)=>`<td data-l="${CH[i]}"${i===4?' class="L"':''}>${fmt(p*n-t)}</td>`).join('')}</tr>`;
 const TH=['Forendors','Kajabi Growth','GoHighLevel Starter','Vlastná aplikácia'];
 const TL=[['Kalendár a rezervácie','Calendly',[260,260,'v cene','v cene']],
 ['Úlohy a kalendár tímu','Asana alebo Trello, 3 ľudia',[730,730,['v cene','úlohy v CRM'],'v cene']],
@@ -309,7 +309,8 @@ $('#tools').innerHTML=TL.map(([l,s,c])=>`<tr><td><b>${l}</b><small>${s}</small><
 +sumRow('Ďalšie aplikácie mesačne',tt,v=>fmt(v),'tot')
 +sumRow('Počet aplikácií, kam sa prihlasuješ',apps,(v,i)=>v+(i===3?' (appka a Zoom)':' (platforma + '+(v-1)+')'),'dif')
 +sumRow('Platforma + aplikácie spolu<small>pri 100 predplatiteľoch, ako v tabuľke vyššie</small>',tt.map((v,i)=>v+plat[i]),v=>fmt(v),'tot')
-+sumRow('Oproti vlastnej aplikácii',tt.map((v,i)=>v+plat[i]),(v,i,)=>{const d=v-(tt[3]+plat[3]);return i===3?'–':`<span class="${d>0?'up':'dn'}">${d>0?'o '+fmt(d)+' viac':'o '+fmt(-d)+' menej'}</span>`},'dif')};
++sumRow('Oproti vlastnej aplikácii',tt.map((v,i)=>v+plat[i]),(v,i,)=>{const d=v-(tt[3]+plat[3]);return i===3?'–':`<span class="${d>0?'up':'dn'}">${d>0?'o '+fmt(d)+' viac':'o '+fmt(-d)+' menej'}</span>`},'dif')
++sumRow(`Zostane ti z ${fmt(p*n)} hrubých tržieb<small>po platforme, poplatkoch aj aplikáciách</small>`,tt.map((v,i)=>p*n-v-plat[i]),v=>fmt(v),'tot')};
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p=+pr.value;$('#pro').textContent=fmt(p);$('#pr2').textContent=fmt(p);
 drawCmp(p);$('#tb').innerHTML=[20,50,100,150,200].map(n=>{const r=[.15*p*n,4378+.03*p*n,2134+.02*p*n,2000+.02*p*n],lo=Math.min(...r);return `<tr><td class="num">${n}</td><td class="num">${fmt(p*n)}</td>${r.map(v=>`<td class="num"${v===lo?' style="font-weight:800"':''}>${fmt(v)}</td>`).join('')}</tr>`}).join('');
 const N=200,m={l:W<520?58:76,r:W<520?14:150,t:18,b:48},w=W-m.l-m.r,h=H-m.t-m.b;
