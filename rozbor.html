@@ -277,7 +277,7 @@ const CH=['Forendors','Kajabi Growth','GoHighLevel Starter','GoHighLevel ako tvo
 const drawCmp=p=>{$('#pr3').textContent=fmt(p);const n=100,rt=[.15,.03,.02,.02,.02];
 const R=[['Paušál platformy',[[0,'len provízia'],[4378,'$199 mesačne'],[2134,'$97, najviac 3 projekty'],[6534,'$297, projektov bez limitu'],[2000,'hosting, e-maily, AI']]],
 ['Appka pod tvojím menom v App Store a Google Play',['nemá',['nie','až v pláne Pro, asi +4 400 Kč'],['nie','klientky majú appku GoHighLevel'],[10934,'white-label appka $497'],[200,'účty Apple a Google']]],
-['Platby od predplatiteľov',rt.map((r,i)=>[r*p*n,(i?'≈ ':'')+Math.round(r*100)+' %'+(i?' za kartu':' provízia')])],
+[`Poplatky z tržieb<small>koľko si z ${fmt(p*n)} mesačne (${n} × ${fmt(p)}) odoberie platforma alebo platobná brána</small>`,rt.map((r,i)=>[r*p*n,i?'≈ '+Math.round(r*100)+' % poplatok za platbu kartou':'15 % provízia, berie si ju Forendors'])],
 ['AI asistent, e-maily a sekvencie',['nemá',['v cene','AI pomocník na texty'],[1100,'AI asistent od $50'],[1100,'AI asistent od $50'],['v paušále','vlastný AI agent']]],
 ['Slovenčina a faktúry s DPH',[['čiastočne','česky, faktúruje Forendors'],'nie',['nenašli sme',''],['nenašli sme',''],'áno']],
 ['Koučing po fázach, plán zo Zoomu, hlasovky',['nie','čiastočne',['skladáš sama','z automatizácií'],['skladáš sama','z automatizácií'],['áno','na mieru']]],
