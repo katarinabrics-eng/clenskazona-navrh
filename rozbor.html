@@ -10,7 +10,7 @@
    COLOUR white, aubergine ink and bands, coral for the proposal column
    TYPE Plus Jakarta Sans 800 + 400
    LAYOUT finding band on top, matrix full width, then two-column sections stacking on phone */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15101a);--ink:light-dark(#1d1424,#f3eaf2);--mute:light-dark(#6e6175,#b5a6b8);--line:light-dark(#ece4ee,#2e2434);--card:light-dark(#faf6fa,#1e1724);--plum:light-dark(#3b1f4a,#2a1636);--coral:#ff6b4a;--blush:light-dark(#fbe7e1,#3a2229);--F:light-dark(#2d6cdf,#7aa7ff);--K:light-dark(#1f8a5b,#5fd39a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15101a);--ink:light-dark(#1d1424,#f3eaf2);--mute:light-dark(#6e6175,#b5a6b8);--line:light-dark(#ece4ee,#2e2434);--card:light-dark(#faf6fa,#1e1724);--plum:light-dark(#3b1f4a,#2a1636);--coral:#ff6b4a;--blush:light-dark(#fbe7e1,#3a2229);--F:light-dark(#2d6cdf,#7aa7ff);--K:light-dark(#1f8a5b,#5fd39a);--G:light-dark(#a8660f,#f0b44c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -35,14 +35,14 @@ th{font-size:14px;color:var(--mute);font-weight:600}
 .mx th.L,.mx td.L{background:var(--blush)}
 .d{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;vertical-align:middle}
 .d2{background:currentColor}.d1{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.d0{opacity:.35}
-.cF{color:var(--F)}.cK{color:var(--K)}.cL{color:var(--coral)}
+.cF{color:var(--F)}.cK{color:var(--K)}.cG{color:var(--G)}.cL{color:var(--coral)}
 .leg{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute);margin-top:10px}
 td small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
 .card{border:1px solid var(--line);border-radius:18px;padding:20px}
 .card h2{display:flex;align-items:center;gap:10px}
-.tagF,.tagK{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none}
-.tagF{background:var(--F)}.tagK{background:var(--K)}
+.tagF,.tagK,.tagG{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none}
+.tagF{background:var(--F)}.tagK{background:var(--K)}.tagG{background:var(--G)}
 ul{padding-left:20px;margin:6px 0}li{margin-bottom:5px}
 .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .alt{background:var(--card)}
@@ -61,7 +61,8 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 .ladder div{flex:1;background:var(--coral);color:#fff;border-radius:10px 10px 0 0;padding:10px;font-size:14px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end}
 .ladder b{font-size:15px}
 .note{font-size:13px;color:var(--mute)}
-@media(max-width:800px){.two,.gap{grid-template-columns:minmax(0,1fr)}.ladder{flex-direction:column;align-items:stretch}.ladder div{height:auto!important;border-radius:10px}}
+.gap.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:800px){.two,.gap,.gap.g2{grid-template-columns:minmax(0,1fr)}.ladder{flex-direction:column;align-items:stretch}.ladder div{height:auto!important;border-radius:10px}}
 @media(max-width:600px){table{font-size:14px}.mx td:not(:first-child),.mx th:not(:first-child){width:3.2em;padding:8px 4px}.mx th{font-size:13px}.fig{height:300px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px;margin-bottom:calc(-1*clamp(28px,4vw,56px))}
 .tabs a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:700;background:rgba(255,255,255,.08)}
@@ -83,8 +84,8 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 
 <section class="band"><div class="in">
 <h2>Čo kto vie</h2>
-<p class="sub">Podľa ich verejných stránok k 10. 12. 2026. Návrh je tvoja vlastná aplikácia.</p>
-<div class="scroll"><table class="mx"><thead><tr><th>Funkcia</th><th>Forendors</th><th>Kajabi</th><th class="L">Návrh</th></tr></thead><tbody id="mx"></tbody></table></div>
+<p class="sub">Podľa ich verejných stránok k 10. 12. 2026. Návrh je tvoja vlastná aplikácia. GoHighLevel sme hodnotili podľa jeho cenníka a pomocníka; čo sa v ňom dá poskladať z automatizácií, ale nie je hotové, má polovičnú bodku.</p>
+<div class="scroll"><table class="mx"><thead><tr><th>Funkcia</th><th>Forendors</th><th>Kajabi</th><th>GoHighLevel</th><th class="L">Návrh</th></tr></thead><tbody id="mx"></tbody></table></div>
 <div class="leg"><span><i class="d d2"></i> má</span><span><i class="d d1"></i> čiastočne alebo len vo vyššom pláne</span><span><i class="d d0"></i> nemá</span></div>
 </div></section>
 
@@ -112,6 +113,29 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 </div></section>
 
 <section class="band"><div class="in">
+<h2><i class="tagG" style="margin-right:10px"></i>A čo GoHighLevel, o ktorom si hovorila?</h2>
+<p class="sub">Americký systém pre agentúry a podnikateľov: CRM, lieviky, e-maily, SMS, kalendáre, kurzy a komunita v jednom. Je to stavebnica, nie hotová appka pre koučku.</p>
+<div class="two">
+<div class="card" style="background:var(--bg)">
+<h3 style="margin-top:0">Na čom zarába</h3>
+<ul><li>Mesačný paušál, z tržieb si podľa cenníka percentá neberie; platby idú cez Stripe alebo PayPal s ich poplatkami</li><li>Navyše sa platí podľa spotreby: e-maily $0,675 za 1 000, SMS a telefón, AI asistenti od $50 mesačne za podúčet</li><li>Vlastná appka pod tvojou značkou $497 mesačne navyše</li></ul>
+<div class="scroll"><table><thead><tr><th>Plán</th><th class="num">mesačne</th><th class="num">≈ Kč</th><th>podúčty (projekty)</th></tr></thead><tbody>
+<tr><td>Starter</td><td class="num">$97</td><td class="num">2 100</td><td>3</td></tr>
+<tr><td>Unlimited</td><td class="num">$297</td><td class="num">6 500</td><td>bez limitu</td></tr>
+<tr><td>Founder</td><td class="num">$497</td><td class="num">10 900</td><td>bez limitu, preprodaj ďalším</td></tr></tbody></table></div>
+<p class="note">Kontakty aj používatelia bez limitu vo všetkých plánoch. 14 dní zadarmo. Kurz 22 Kč za dolár.</p>
+</div>
+<div class="card" style="background:var(--bg)">
+<h3 style="margin-top:0">Silné stránky</h3>
+<ul><li><b>Podúčty:</b> každý projekt (kurzy, stretnutia, mentoring) má vlastný podúčet s doménou a klientmi a ty ich prepínaš pod jedným prihlásením</li><li>Silné CRM, automatizácie, kalendáre a jedna schránka na e-maily, SMS a správy</li><li>Bez limitu kontaktov a ľudí v tíme</li></ul>
+<h3>Čo chýba</h3>
+<ul><li>Slovenčinu ani češtinu a slovenské faktúry s DPH sme v cenníku a pomocníkovi nenašli</li><li>Klientky vidia appku pod značkou GoHighLevel; vlastná za $497 mesačne</li><li>Je zložitý, nastavenie trvá týždne a často sa platí špecialistovi</li><li>Fázy koučingu, plán zo Zoom prepisu, hlasovky a pracovnú plochu na mieru klientky treba skladať z automatizácií, nie sú hotové</li><li>Mesačne vyjde podobne ako Kajabi, a s rastom kampaní a AI sa platby za spotrebu sčítavajú</li></ul>
+</div>
+</div>
+<p class="note" style="margin-top:16px"><b>Zhrnutie:</b> GoHighLevel je dobrý, ak chceš hlavne marketing a CRM pre viac projektov a nevadí ti angličtina. Ako appka, v ktorej tvoje klientky žijú, je slabší než vlastné riešenie. Zdroj: gohighlevel.com/pricing a ich pomocník, 10. 12. 2026.</p>
+</div></section>
+
+<section class="band alt"><div class="in">
 <h2>Koľko stojí platforma pri predplatnom napríklad 600 Kč</h2>
 <p class="sub">Mesačné náklady na platformu a platby podľa počtu predplatiteľov. 600 Kč je cena Sacred Space, posuň ju na cenu, ktorú si zvolíš ty.</p>
 <div class="ctl"><label for="pr">Cena predplatného</label><input type="range" id="pr" min="200" max="1500" step="50" value="600"><output id="pro">600 Kč</output></div>
@@ -127,7 +151,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 <p class="note">Odhady: kurz 22 Kč za dolár; poplatky za kartu pri Kajabi v ČR a SK nie sú zverejnené, rátam ~3 %. Forendors podľa cenníka 15 % z predplatného. Kajabi a vlastná aplikácia vedia okrem predplatného aj kurzy, koučing a e-maily, Forendors nie.</p>
 </div></section>
 
-<section class="band alt"><div class="in">
+<section class="band"><div class="in">
 <h2>Čo nemá nikto z nich a ty to potrebuješ</h2>
 <div class="gap">
 <div><h3>Koučing po fázach</h3>Vstupná konzultácia, Fáza 2 mentoring a ďalej. Každá klientka vidí, kde je a čo ju čaká, a ďalšia fáza sa jej ponúkne vo vhodnej chvíli.</div>
@@ -137,7 +161,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 <p style="margin-top:18px">Bežné členské sekcie (WordPress pluginy, eSchool a podobné) zvládnu kurzy a prístupy, ale nemajú predplatné komunitu v štýle Forendors, appku s notifikáciami ani nič z týchto troch vecí.</p>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band alt"><div class="in">
 <h2>Návrh: jeden kompletný systém, osem častí</h2>
 <p class="sub">Z Forendors berieme predplatné za obsah, z Kajabi kurzy, koučing a e-maily, navrch tvoj spôsob práce, pracovnú plochu na mieru a vlastné financie.</p>
 <div class="mod">
@@ -175,6 +199,26 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 </div>
 </div></section>
 
+<section class="band"><div class="in">
+<h2>Viac projektov pod jednou strechou</h2>
+<p class="sub">Kurzy, živé stretnutia, mentoring a neskôr možno ďalšia značka. Každý projekt má iných klientov, iné ceny a niekedy aj vlastnú doménu. Pozrela som sa, ako to zvládajú Forendors, Kajabi a GoHighLevel.</p>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Forendors</th><th>Kajabi</th><th>GoHighLevel</th><th>Tvoja appka</th></tr></thead><tbody>
+<tr><td><b>Koľko projektov</b></td><td>jeden profil tvorcu; viac projektov pod jedným účtom nikde neuvádza</td><td>Basic a Growth: 1 web a 1 komunita. Pro: 3 weby a 3 komunity</td><td>podúčty: Starter 3, vyššie plány bez limitu</td><td>bez limitu, nový projekt pridáš jedným klikom</td></tr>
+<tr><td><b>Vlastná doména</b></td><td>profil beží na adrese forendors.cz/meno, vlastnú doménu neuvádza</td><td>áno, v každom pláne</td><td>áno, pre každý web a lievik</td><td>áno, každý projekt môže mať svoju doménu alebo subdoménu</td></tr>
+<tr><td><b>Produkty a ponuky</b></td><td>úrovne predplatného, série a odomknutie príspevkov</td><td>Basic 5, Growth 50, Pro bez limitu</td><td>bez limitu</td><td>bez limitu, v každom projekte vlastné</td></tr>
+<tr><td><b>Tím</b></td><td>spoluadministrátorov neuvádza</td><td>Basic 2, Growth 11, Pro 26 ľudí</td><td>bez limitu ľudí</td><td>ľudia aj AI agenti, každý vidí len svoje projekty</td></tr>
+<tr><td><b>Prepínanie</b></td><td>ďalší projekt znamená ďalší profil a samostatné prihlásenie</td><td>v rámci Pro jeden účet; nad 3 značky ďalší účet a ďalšie predplatné</td><td>jedno prihlásenie, prepínanie medzi podúčtami</td><td>jedno prihlásenie, prepínač hore v admine a súhrn všetkých projektov</td></tr>
+<tr><td><b>Cena za ďalšiu značku</b></td><td>bez paušálu, 15 až 20 % z každej platby</td><td>prechod z Growth na Pro: z $199 na $399 mesačne (asi 8 800 Kč)</td><td>Starter $97 stačí na 3 projekty, viac za $297 (asi 6 500 Kč)</td><td>doména zhruba 300 až 500 Kč ročne, hosting rastie len mierne</td></tr>
+</tbody></table></div>
+<div class="gap g2" style="margin-top:20px">
+<div><h3>Jeden prehľad</h3>Na Domove vidíš všetky projekty naraz: správy, urgentné veci a tržby. Ťukneš na projekt a vidíš len jeho čísla a klientov.</div>
+<div><h3>Jeden účet pre klientku</h3>Kto chodí na kurz aj na živé stretnutia, má jedno prihlásenie a v appke vidí oboje. Ty vidíš celú jej cestu naprieč projektmi.</div>
+<div><h3>Tím bez skákania</h3>Každý člen tímu aj AI agent má role po projektoch. Asistentka stretnutí vidí len stretnutia, ty vidíš všetko.</div>
+<div><h3>Vlastný vzhľad, spoločné financie</h3>Každý projekt môže mať svoje farby, tón a doménu. Financie a faktúry sú spolu aj zvlášť a export pre účtovníčku je jeden.</div>
+</div>
+<p class="note">V ukážke appky to nájdeš v časti Lucia a tím: prepínač projektov je hneď pod horným panelom. Kajabi podľa cenníka k 10. 12. 2026; o viacerých projektoch, vlastnej doméne a tíme na Forendors sme v ich cenníku ani FAQ nič nenašli.</p>
+</div></section>
+
 <section class="band alt"><div class="in">
 <h2>Appka v mobile: ikonka na ploche, App Store aj Google Play</h2>
 <p class="sub">Z jedného kódu vznikne web aj appky pre iPhone a Android. Odporúčam ísť v dvoch krokoch.</p>
@@ -195,15 +239,16 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 
 <section class="band"><div class="in">
 <h2>Pár otázok pre teba</h2><p class="sub">Tvoje odpovede nám pomôžu nastaviť rozsah a cenu prvej verzie.</p>
-<ul><li>Čo konkrétne sa ti na Sacred Space páči: forma predplatného, živé vysielania, vedené praxe, komunita?</li><li>Chceš mať vlastnú komunitu s predplatným? Za akú cenu by si ju videla?</li><li>Koľko klientok máš dnes v koučingu a koľko ľudí ti pomáha v tíme?</li><li>Ktoré vzory pracovnej plochy sú pre tvoje klientky najdôležitejšie, napríklad ADHD alebo typy Human Designu?</li><li>Aké darčeky, súťaže či kvízy by si chcela dávať, a ako často?</li><li>Ktoré kurzy už máš hotové a kde ich máš dnes?</li><li>Chceš predávať aj na Slovensku v eurách?</li><li>Máš firmu (s.r.o.), alebo podnikáš ako živnostníčka? Podľa toho založíme účty v App Store a Google Play.</li><li>Aké nástroje dnes používaš na e-maily, kalendár, platby a faktúry?</li></ul>
+<ul><li>Čo konkrétne sa ti na Sacred Space páči: forma predplatného, živé vysielania, vedené praxe, komunita?</li><li>Chceš mať vlastnú komunitu s predplatným? Za akú cenu by si ju videla?</li><li>Koľko klientok máš dnes v koučingu a koľko ľudí ti pomáha v tíme?</li><li>Ktoré vzory pracovnej plochy sú pre tvoje klientky najdôležitejšie, napríklad ADHD alebo typy Human Designu?</li><li>Aké darčeky, súťaže či kvízy by si chcela dávať, a ako často?</li><li>Ktoré kurzy už máš hotové a kde ich máš dnes?</li><li>Chceš predávať aj na Slovensku v eurách?</li><li>Aké projekty chceš mať pod jednou strechou hneď od začiatku (kurzy, živé stretnutia, mentoring)? Má mať niektorý vlastnú doménu?</li><li>Máš firmu (s.r.o.), alebo podnikáš ako živnostníčka? Podľa toho založíme účty v App Store a Google Play.</li><li>Aké nástroje dnes používaš na e-maily, kalendár, platby a faktúry?</li></ul>
 <p class="note">Zdroje: forendors.cz (cenník, FAQ, VOP, profil sacred.space), kajabi.com (cenník, coaching, communities, cofounder), 10. 12. 2026. Ceny a pravidlá App Store a Google Play podľa stavu k polovici roka 2026. Údaje Kajabi sú z jeho marketingových stránok. Čísla v grafe sú orientačné odhady.</p>
 </div></section>
 
 <script>{
 const $=s=>document.querySelector(s);
-const rows=[['Predplatné, členstvo',2,2,2],['Slovenčina, čeština, platby v Kč a €',1,0,2,'Forendors: česky, výplata len na český účet'],['Mobilná appka s notifikáciami',2,1,2,'Kajabi: vlastná appka len v Pro'],['Livestreamy, videá, podcast',2,2,2],['Kurzy s lekciami a postupom',0,2,2],['Certifikáty a odznaky',0,1,2,'Kajabi: testy a gamifikácia v komunite'],['Komunita a diskusia',1,2,2,'Forendors: komentáre a Discord'],['Koučing 1:1 a rezervácie',0,2,2],['Hlasovky klientka a koučka',0,1,2,'Kajabi Backstage'],['AI plán zo Zoom prepisu',0,0,2],['Fázy spolupráce, ďalší krok',0,1,2,'Kajabi: upsell po sedení'],['E-maily, lieviky, predajné stránky',1,2,2],['Tímový prehľad, kto čaká na odpoveď',0,1,2],['Pracovná plocha na mieru klientky',0,0,2,'Podľa štýlu práce alebo Human Designu'],['Komunitný chat a profily členov',1,2,2,'Forendors: správy len medzi predplatiteľmi'],['Fakturácia a prehľad financií',1,1,2,'Forendors faktúruje za teba, Kajabi má prehľad tržieb'],['Vlastné e-maily s AI agentom',1,1,2,'Kajabi: AI pomáha s textami'],['Kvízy, hry, súťaže, darčeky',1,1,2,'Forendors: darované predplatné; Kajabi: testy a výzvy v komunite'],['Vlastná značka a doména',0,1,2],['Bez provízie z tržieb',0,2,2]];
+const rows=[['Predplatné, členstvo',2,2,2],['Slovenčina, čeština, platby v Kč a €',1,0,2,'Forendors: česky, výplata len na český účet'],['Mobilná appka s notifikáciami',2,1,2,'Kajabi: vlastná appka len v Pro'],['Livestreamy, videá, podcast',2,2,2],['Kurzy s lekciami a postupom',0,2,2],['Certifikáty a odznaky',0,1,2,'Kajabi: testy a gamifikácia v komunite'],['Komunita a diskusia',1,2,2,'Forendors: komentáre a Discord'],['Koučing 1:1 a rezervácie',0,2,2],['Hlasovky klientka a koučka',0,1,2,'Kajabi Backstage'],['AI plán zo Zoom prepisu',0,0,2],['Fázy spolupráce, ďalší krok',0,1,2,'Kajabi: upsell po sedení'],['E-maily, lieviky, predajné stránky',1,2,2],['Tímový prehľad, kto čaká na odpoveď',0,1,2],['Pracovná plocha na mieru klientky',0,0,2,'Podľa štýlu práce alebo Human Designu'],['Komunitný chat a profily členov',1,2,2,'Forendors: správy len medzi predplatiteľmi'],['Fakturácia a prehľad financií',1,1,2,'Forendors faktúruje za teba, Kajabi má prehľad tržieb'],['Vlastné e-maily s AI agentom',1,1,2,'Kajabi: AI pomáha s textami'],['Kvízy, hry, súťaže, darčeky',1,1,2,'Forendors: darované predplatné; Kajabi: testy a výzvy v komunite'],['Vlastná značka a doména',0,1,2],['Bez provízie z tržieb',0,2,2],['Viac projektov pod jedným prihlásením',0,1,2,'Kajabi: 3 weby až v Pro; GoHighLevel: podúčty']];
+const GH=[2,1,1,1,2,1,2,2,1,0,1,2,2,0,2,1,2,1,2,2,2];
 const dot=(v,c)=>`<i class="d d${v} ${c}" aria-label="${['nemá','čiastočne','má'][v]}"></i>`;
-$('#mx').innerHTML=rows.map(([n,f,k,l,s])=>`<tr><td>${n}${s?`<small>${s}</small>`:''}</td><td>${dot(f,'cF')}</td><td>${dot(k,'cK')}</td><td class="L">${dot(l,'cL')}</td></tr>`).join('');
+$('#mx').innerHTML=rows.map(([n,f,k,l,s],i)=>`<tr><td>${n}${s?`<small>${s}</small>`:''}</td><td>${dot(f,'cF')}</td><td>${dot(k,'cK')}</td><td>${dot(GH[i],'cG')}</td><td class="L">${dot(l,'cL')}</td></tr>`).join('');
 document.querySelectorAll('table.stack').forEach(t=>{const hd=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(hd[i])c.dataset.l=hd[i]}))});
 const s=$('#ch'),pr=$('#pr');
 const fmt=n=>Math.round(n).toLocaleString('sk-SK')+' Kč';

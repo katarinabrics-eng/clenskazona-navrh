@@ -158,6 +158,12 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .bell{position:relative;background:none;border:0;color:var(--ink);width:44px;height:44px;cursor:pointer}
 .bdg2{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--coral);color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px}
 .bdg2:empty{display:none}
+.pj{display:flex;gap:6px;overflow-x:auto;padding:2px 14px 10px;scrollbar-width:none;flex:none}.pj::-webkit-scrollbar{display:none}
+.pj button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;font-family:inherit;min-height:38px;cursor:pointer}
+.pj button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.pj i{width:9px;height:9px;border-radius:50%;flex:none}.pj .add{border-style:dashed;color:var(--mute)}
+.pjb{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:14px;padding:10px 12px;margin:4px 0 12px;font-size:14px}.pjb small{display:block;color:var(--mute)}
+.ptag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px;color:var(--ink);background:color-mix(in srgb,var(--pc) 22%,transparent);vertical-align:1px}
 .abody{flex:1;overflow-y:auto;padding:0 14px 18px}
 .sh{font-size:24px;margin:4px 0 4px}
 .anav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);padding:6px 2px 12px;background:var(--bg)}
@@ -320,7 +326,9 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 <div class="adm">
 <div class="app" id="dash">
 <div class="abar"><b id="abt">Domov</b><button class="bell" id="bell" aria-label="Notifikácie"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg><b class="bdg2" id="bbadge">4</b></button></div>
+<div class="pj" id="pj" role="group" aria-label="Projekt"></div>
 <div class="abody" id="abody"><div class="ascr" data-s="home">
+<div class="pjb" id="pjb" hidden></div>
 <div class="prof" id="prof"></div>
 <label class="upl" id="upl">Zmeniť fotku<input type="file" id="photo" accept="image/*"></label>
 <details class="acc w" data-w="urg" open><summary><span>Správy</span><b class="cnt" id="mcnt"></b><i class="chev"></i></summary><div class="accb"><div id="msgs"></div></div></details>
@@ -516,7 +524,7 @@ $('#vz').addEventListener('click',e=>{const b=e.target.closest('[data-vz]');if(!
 vzUI();
 [].map(([i,t,s,d])=>`<div class="push"><div class="ic">${i}</div><div><b>${t}</b><span>${s}</span></div><time>${d}</time></div>`).join('');
 /* admin */
-$('#kpis').innerHTML=[['38','aktívnych klientok',''],['5','čaká na odpoveď','hot'],['7','úloh po termíne','hot'],['42 %','z konzultácie do Fázy 2',''],['4','konzultácie tento týždeň','']].map(([n,l,c])=>`<div class="kpi ${c}"><b>${n}</b><span>${l}</span></div>`).join('');
+const kpis=()=>$('#kpis').innerHTML=PJ[pj].k.map(([n,l,c])=>`<div class="kpi ${c||''}"><b>${n}</b><span>${l}</span></div>`).join('');
 const att=[['Petra K.','Hlasovka bez odpovede 26 h','r','Lucia','Odpovedať hlasovkou'],['Jana M.','3 úlohy po termíne, 9 dní neaktívna','r','Martina','Krátky check-in hovor'],['Simona V.','Prepis z konzultácie čaká na kontrolu','y','Martina','Skontrolovať AI plán'],['Eva R.','Klikla na ponuku Fázy 2','b','Zuzana','Poslať ponuku a termín'],['Lenka T.','Nedokončila platbu za konzultáciu','y','Zuzana','Pripomenúť platbu']];
 $('#att').innerHTML=att.map(([n,w,c,r,s],i)=>`<tr><td><b>${n}</b></td><td><span class="tag ${c}">${w}</span><br><small style="color:var(--mute)">AI: ${s}</small></td><td>${r}</td><td><button class="nudge" data-n="${i}">Postrčiť</button></td></tr>`).join('');
 $('#att').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const a=att[+b.dataset.n];b.textContent='Odoslané ✓';b.disabled=true;toast(`${a[3]} dostala pripomienku: ${a[0]}`)});
@@ -535,6 +543,14 @@ const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'klie
 const WL={pre:'Prehľad',urg:'Urgentné',fin:'Financie',mail:'E-maily',kom:'Komunita',cal:'Úlohy a kalendár',brand:'Brand DNA',gift:'Darčeky',map:'Myšlienková mapa'};
 const ROLES={'Koučka':['pre','urg','cal','kom','map'],'Asistentka':['urg','cal','kom','gift','mail'],'Agent E-maily':['mail','kom','brand'],'Agent Financie':['fin'],'Agent Asistent koučky':['urg','pre','cal'],'Agent Komunita':['kom','gift','brand']};
 $('#mr').innerHTML=Object.keys(ROLES).map(r=>`<option>${r}</option>`).join('');
+const PJ={
+all:{n:'Všetky projekty',s:'Všetky',c:'#3b1f4a',rv:'86k',u:5,k:[['61','aktívnych klientov v 3 projektoch'],['5','čaká na odpoveď','hot'],['7','úloh po termíne','hot'],['42 %','z konzultácie do Fázy 2'],['4','konzultácie tento týždeň'],['12','klientok vo viac projektoch']],f:[['86 400 Kč','tržby v decembri, +12 %'],['22 800 Kč','mesačné predplatné komunity'],['3 600 Kč','2 nezaplatené faktúry','hot'],['60 %','tržieb z koučingu a mentoringu']]},
+men:{n:'Koučing a mentoring',s:'Mentoring',c:'#ff6b4a',d:'app.luciaunia.sk · Fáza 1 a 2',rv:'52k',u:3,k:[['18','klientok v mentoringu'],['3','čaká na odpoveď','hot'],['4','úloh po termíne','hot'],['42 %','z konzultácie do Fázy 2']],f:[['52 100 Kč','tržby v decembri'],['6','nových konzultácií'],['1 800 Kč','1 nezaplatená faktúra','hot'],['3','čakajú na AI plán']]},
+kur:{n:'Kurzy a komunita',s:'Kurzy',c:'#7b5ea7',d:'kurzy.luciaunia.sk · predplatné 600 Kč',rv:'27k',u:1,k:[['38','predplatiteliek'],['1','otázka v komunite','hot'],['64 %','dokončilo modul 1'],['+5','nových za december']],f:[['26 900 Kč','tržby v decembri'],['22 800 Kč','mesačné predplatné'],['4 100 Kč','predaj kurzov'],['2','zrušené predplatné','hot']]},
+str:{n:'Živé stretnutia',s:'Stretnutia',c:'#2a9d8f',d:'stretnutia.luciaunia.sk · kruhy a workshopy',rv:'7k',u:1,k:[['24','prihlásených na január'],['1','chce presunúť termín','hot'],['2','termíny tento mesiac'],['6','voľných miest']],f:[['7 400 Kč','tržby v decembri'],['24','predaných vstupeniek'],['1 800 Kč','1 nezaplatená faktúra','hot'],['92 %','prišlo na posledný kruh']]}};
+let pj='all';
+const pjBar=()=>{$('#pj').innerHTML=Object.entries(PJ).map(([id,p])=>`<button data-pj="${id}" aria-pressed="${id===pj}"><i style="background:${p.c}"></i>${p.n}</button>`).join('')+'<button class="add" data-pj="new">+ Nový projekt</button>';const p=PJ[pj],b=$('#pjb');b.hidden=pj==='all';if(pj!=='all'){b.style.setProperty('--pc',p.c);b.innerHTML=`<div><b>${p.n}</b><small>${p.d}</small></div>`}const w=$('#pj'),o=$('#pj [aria-pressed="true"]').getBoundingClientRect(),r=w.getBoundingClientRect();w.scrollLeft+=o.left-r.left-(r.width-o.width)/2};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pj]');if(!b)return;if(b.dataset.pj==='new'){toast('Nový projekt: názov, doména, brand, tím a produkty. Klientky aj tím zostanú pod jedným prihlásením.');return}pj=b.dataset.pj;pjBar();msgs();kpis();fink();team();toast(pj==='all'?'Prehľad všetkých projektov':'Prepnuté na: '+PJ[pj].n)});
 const T=[{id:'lucia',n:'Lucia',r:'Hlavná admin, zakladateľka',ai:0,c:'L',p:Object.keys(WL)},
 {id:'martina',n:'Martina',r:'Koučka',ai:0,c:'M',p:[...ROLES['Koučka']]},
 {id:'zuzana',n:'Zuzana',r:'Asistentka a komunita',ai:0,c:'Z',p:[...ROLES['Asistentka']]},
@@ -546,7 +562,7 @@ let me='lucia';
 const ini=m=>m.ai?'AI':m.n[0];
 const team=()=>{$('#who').innerHTML=T.map(m=>`<button role="radio" aria-checked="${m.id===me}" data-who="${m.id}">${esc(m.n)}${m.ai?' <small>AI</small>':''}</button>`).join('');
 const m=T.find(x=>x.id===me);const my=m.ai?(LOG[m.id]||['Zatiaľ bez aktivity']).map(x=>`<li>${esc(x)}</li>`).join(''):cal.flatMap(([d,ev])=>ev.filter(e=>e[0]===m.c).map(e=>`<li>${d} ${esc(e[1])}${e[2]?' · '+esc(e[2]):''}</li>`)).join('')||'<li>Žiadne úlohy</li>';
-$('#prof').innerHTML=`${avatar(m)}<div><h2>${esc(m.n)}</h2><div class="prole">${esc(m.r)}</div></div>${m.id==='lucia'?`<div class="qs"><button data-go="home" data-acc="0"><b>${MS.length}</b>správy</button><button data-go="home" data-acc="1"><b>5</b>urgentné</button><button data-go="fin"><b>86k</b>tržby dec</button></div>`:`<details class="acc" style="width:100%;text-align:left;margin-top:6px"><summary><span>${m.ai?'Posledné akcie':'Moje úlohy'}</span><i class="chev"></i></summary><div class="accb"><ul style="margin:0;padding-left:18px;font-size:14px">${my}</ul></div></details>`}`;
+$('#prof').innerHTML=`${avatar(m)}<div><h2>${esc(m.n)}</h2><div class="prole">${esc(m.r)}</div></div>${m.id==='lucia'?`<div class="qs"><button data-go="home" data-acc="0"><b>${MS.filter(x=>pj==='all'||x[4]===pj).length}</b>správy</button><button data-go="home" data-acc="1"><b>${PJ[pj].u}</b>urgentné</button><button data-go="fin"><b>${PJ[pj].rv}</b>tržby dec</button></div>`:`<details class="acc" style="width:100%;text-align:left;margin-top:6px"><summary><span>${m.ai?'Posledné akcie':'Moje úlohy'}</span><i class="chev"></i></summary><div class="accb"><ul style="margin:0;padding-left:18px;font-size:14px">${my}</ul></div></details>`}`;
 $('#teamp').hidden=me!=='lucia';$('#upl').hidden=me!=='lucia';
 $('#team').innerHTML=T.map((x,i)=>`<details class="acc"><summary><div class="av s${x.ai?' ai':''}">${x.id==='lucia'?avatar(x,1):ini(x)}</div><span><b style="display:block">${esc(x.n)}</b><small style="font-weight:400;color:var(--mute);font-size:13px">${esc(x.r)}</small></span><i class="chev"></i></summary><div class="accb"><p class="sub" style="margin:0 0 8px;font-size:14px">${x.id==='lucia'?'Hlavná admin vidí všetko':'Čo vidí:'}</p><div class="pm">${Object.keys(WL).map(k=>`<button data-mi="${i}" data-k="${k}" aria-pressed="${x.p.includes(k)}" ${x.id==='lucia'?'disabled':''}>${WL[k]}</button>`).join('')}</div></div></details>`).join('');
 let any=0;document.querySelectorAll('#dash .w').forEach(w=>{const on=m.p.includes(w.dataset.w);w.hidden=!on;any+=on});$('#noacc').hidden=!!any;if(m.p.includes('map'))drawMap();adminNav()};
@@ -555,7 +571,7 @@ $('#team').addEventListener('click',e=>{const b=e.target.closest('[data-mi]');if
 $('#addm').addEventListener('submit',e=>{e.preventDefault();const n=$('#mn').value.trim();if(!n){toast('Doplň meno');return}const r=$('#mr').value,ai=$('#mt').value==='ai';T.push({id:'x'+T.length,n,r,ai:ai?1:0,c:'X',p:[...ROLES[r]]});$('#mn').value='';team();toast(`${n} pridaná do tímu s rolou ${r}`)});
 /* finance */
 const kc=n=>n.toLocaleString('sk-SK')+' Kč';
-$('#fink').innerHTML=[['86 400 Kč','tržby v decembri, +12 %'],['22 800 Kč','mesačné predplatné komunity'],['3 600 Kč','2 nezaplatené faktúry'],['71 %','tržieb z koučingu a mentoringu']].map(([n,l],i)=>`<div class="kpi${i===2?' hot':''}"><b>${n}</b><span>${l}</span></div>`).join('');
+const fink=()=>$('#fink').innerHTML=PJ[pj].f.map(([n,l,c])=>`<div class="kpi ${c||''}"><b>${n}</b><span>${l}</span></div>`).join('');fink();
 const FM=[['júl',48200],['aug',52900],['sep',61500],['okt',70300],['nov',77100],['dec',86400]],fmx=Math.max(...FM.map(x=>x[1]));
 $('#fbar').innerHTML=FM.map(([m,v])=>`<div><em>${Math.round(v/1000)}k</em><i style="height:${v/fmx*80}%"></i>${m}</div>`).join('');
 const FP=[['Koučing 1:1',38000],['Fáza 2: mentoring',23400],['Predplatné komunita',22800],['Kurzy',2200]];
@@ -595,8 +611,8 @@ $('#mapf').addEventListener('submit',e=>{e.preventDefault();const v=$('#mi').val
 let photo='';
 function avatar(m,small){if(m.id!=='lucia')return `<div class="av${m.ai?' ai':''}">${ini(m)}</div>`;const inner=photo?`<img src="${photo}" alt="Lucia">`:`<svg viewBox="0 0 100 100" role="img" aria-label="Lucia"><rect width="100" height="100" fill="#fbe7e1"/><path d="M22 100c2-22 14-32 28-32s26 10 28 32z" fill="#3b1f4a"/><path d="M28 50c-4-24 8-36 22-36s28 10 22 38c-2 10-4 18-2 24-10-6-6-14-6-22z" fill="#5a2e3a"/><circle cx="50" cy="46" r="16" fill="#f1c7a8"/><path d="M33 44c2-14 12-18 20-16 8 2 14 8 14 16-10-2-18-6-22-12-2 6-6 10-12 12z" fill="#5a2e3a"/><path d="M44 68h12v6c-4 3-8 3-12 0z" fill="#f1c7a8"/></svg>`;return small?inner:`<div class="av">${inner}</div>`}
 $('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;photo=URL.createObjectURL(f);team();toast('Fotka zmenená')});
-const MS=[['Petra K.','Neviem, či mám cenník robiť na 3 alebo 6 mesiacov…','pred 26 h','v'],['Jana M.','Prepáč, posledné dni som nestíhala. Môžeme sa posunúť?','pred 5 h','t'],['Eva R.','Mám záujem o Fázu 2, kedy by sme mohli začať?','pred 2 h','t'],['Komunita','Simona sa pýta v skupine: ako zvládate strach z predaja?','pred 1 h','t']];
-const msgs=()=>{$('#msgs').innerHTML=MS.length?MS.map(([n,t,d,ty],i)=>`<div class="msg2"><div class="av s">${n[0]}</div><div class="bd"><div class="row" style="margin:0"><b>${n}</b><small>${d}</small></div>${ty==='v'?`<div style="margin:4px 0 8px">${voice('0:48')}</div>`:''}<div class="tx">${esc(t)}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nudge" data-rp="${i}">Odpovedať</button><button class="nudge" style="background:transparent;color:var(--ink);border:1px solid var(--line)" data-dn="${i}">Vyriešené</button></div><div class="rep" id="rp${i}" hidden><textarea id="rt${i}" placeholder="Napíš odpoveď…"></textarea><div style="display:flex;gap:6px;margin-top:6px"><button class="btn" data-snd="${i}">Poslať</button><button class="btn g" data-vc="${i}">Nahrať hlasovku</button><button class="btn g" data-ai="${i}">Návrh od AI</button></div></div></div></div>`).join(''):'<p class="sub" style="margin:8px 0">Všetko vybavené. Pekná práca!</p>';$('#mcnt').textContent=MS.length||'';$('#hbadge').textContent=MS.length||'';$('#bbadge').textContent=MS.length||'';const q=document.querySelector('.qs b');if(q)q.textContent=MS.length};
+const MS=[['Petra K.','Neviem, či mám cenník robiť na 3 alebo 6 mesiacov…','pred 26 h','v','men'],['Jana M.','Prepáč, posledné dni som nestíhala. Môžeme sa posunúť?','pred 5 h','t','str'],['Eva R.','Mám záujem o Fázu 2, kedy by sme mohli začať?','pred 2 h','t','men'],['Komunita','Simona sa pýta v skupine: ako zvládate strach z predaja?','pred 1 h','t','kur']];
+const msgs=()=>{const vis=MS.filter(x=>pj==='all'||x[4]===pj).length;$('#msgs').innerHTML=vis?MS.map(([n,t,d,ty,pp],i)=>(pj!=='all'&&pp!==pj)?'':`<div class="msg2"><div class="av s">${n[0]}</div><div class="bd"><div class="row" style="margin:0"><b>${n}${pj==='all'&&PJ[pp]?`<span class="ptag" style="--pc:${PJ[pp].c}">${PJ[pp].s}</span>`:''}</b><small>${d}</small></div>${ty==='v'?`<div style="margin:4px 0 8px">${voice('0:48')}</div>`:''}<div class="tx">${esc(t)}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nudge" data-rp="${i}">Odpovedať</button><button class="nudge" style="background:transparent;color:var(--ink);border:1px solid var(--line)" data-dn="${i}">Vyriešené</button></div><div class="rep" id="rp${i}" hidden><textarea id="rt${i}" placeholder="Napíš odpoveď…"></textarea><div style="display:flex;gap:6px;margin-top:6px"><button class="btn" data-snd="${i}">Poslať</button><button class="btn g" data-vc="${i}">Nahrať hlasovku</button><button class="btn g" data-ai="${i}">Návrh od AI</button></div></div></div></div>`).join(''):'<p class="sub" style="margin:8px 0">Všetko vybavené. Pekná práca!</p>';$('#mcnt').textContent=vis||'';$('#hbadge').textContent=MS.length||'';$('#bbadge').textContent=MS.length||'';const q=document.querySelector('.qs b');if(q)q.textContent=vis};
 const AIR=['Pre tvoj cieľ do marca stačia 3 mesiace. Cenník mi pošli do piatku, pozrieme ho spolu.','Jasné, Jana, nič sa nedeje. Posuňme to na budúcu stredu, hodí sa ti 10:00?','Eva, teším sa! Fázu 2 môžeme začať v januári, posielam ti termíny.','Skvelá otázka, Simona. Odpoviem vo štvrtok na live, a pridám krátku hlasovku.'];
 $('#msgs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if(d.play!==undefined){const w=t.nextElementSibling;const on=!w.classList.contains('on');w.classList.toggle('on',on);t.textContent=on?'❚❚':'▶';return}
@@ -613,7 +629,7 @@ $('#anav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(
 $('#abody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;go(b.dataset.go);if(b.dataset.acc){const d=document.querySelectorAll('[data-s="home"] details')[+b.dataset.acc];d.open=true;d.scrollIntoView({block:'start'})}});
 $('#bell').addEventListener('click',()=>{go('home');const d=document.querySelector('[data-s="home"] details');if(d){d.open=true;d.scrollIntoView({block:'start'})}});
 $('.acc [data-w="map"]');document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open&&d.querySelector('#mapsvg'))drawMap()}));
-team();
+pjBar();kpis();team();
 addEventListener('hashchange',show);show();
 }</script>
 </body></html>
