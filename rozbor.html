@@ -63,17 +63,21 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 .note{font-size:13px;color:var(--mute)}
 @media(max-width:800px){.two,.gap{grid-template-columns:minmax(0,1fr)}.ladder{flex-direction:column;align-items:stretch}.ladder div{height:auto!important;border-radius:10px}}
 @media(max-width:600px){table{font-size:14px}.mx td:not(:first-child),.mx th:not(:first-child){width:3.2em;padding:8px 4px}.mx th{font-size:13px}.fig{height:300px}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px;margin-bottom:calc(-1*clamp(28px,4vw,56px))}
+.tabs a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:700;background:rgba(255,255,255,.08)}
+.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
 </style></head><body>
 
 <header class="band top"><div class="in">
 <h1>Lucia, toto je návrh vašej aplikácie</h1>
-<p class="lead"><b>Forendors je predplatné za obsah, Kajabi je obchod s kurzami a koučingom.</b> Potrebujete oboje naraz a k tomu vec, ktorú nemá ani jedno: koučing po fázach, kde z hovoru vznikne plán a váš tím vidí, kto potrebuje pozornosť. Preto vám odporúčam vlastnú aplikáciu, ktorá spojí jadro oboch. <a href="https://katarinabrics-eng.github.io/clenskazona-navrh/" style="color:#fff">Klikací prototyp si môžete vyskúšať tu.</a></p>
+<p class="lead"><b>Forendors je predplatné za obsah, Kajabi je obchod s kurzami a koučingom.</b> Potrebujete oboje naraz a k tomu vec, ktorú nemá ani jedno: koučing po fázach, kde z hovoru vznikne plán a váš tím vidí, kto potrebuje pozornosť. Preto vám odporúčam vlastnú aplikáciu, ktorá spojí jadro oboch.</p>
 <div class="kf">
 <div><b>15 až 20 %</b>berie Forendors z každej platby</div>
 <div><b>$143 až $499</b>mesačne stojí Kajabi, bez provízie z tržieb</div>
 <div><b>od ~60</b>predplatiteľov pri 600 Kč je Forendors drahší ako Kajabi</div>
 <div><b>0 z 2</b>platforiem robí plán zo Zoom prepisu</div>
 </div>
+<nav class="tabs"><a href="https://katarinabrics-eng.github.io/clenskazona-navrh/#klient">Klientka (mobil)</a><a href="https://katarinabrics-eng.github.io/clenskazona-navrh/#admin">Lucia a tím</a><a href="https://katarinabrics-eng.github.io/clenskazona-navrh/#tok">Ako to funguje</a><a href="https://katarinabrics-eng.github.io/clenskazona-navrh/rozbor.html" aria-current="page">Porovnanie aplikácií</a></nav>
 </div></header>
 
 <section class="band"><div class="in">
