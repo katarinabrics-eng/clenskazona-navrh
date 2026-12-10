@@ -68,6 +68,9 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 .tabs a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:700;background:rgba(255,255,255,.08)}
 .tabs a[aria-current]{background:var(--bg);color:var(--ink)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600;color:var(--mute)}}
+.cmp td,.cmp th{vertical-align:top}.cmp td:not(:first-child){min-width:8.5em}.cmp small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.cmp .L{background:var(--blush)}.cmp tr.tot td{border-top:2px solid var(--ink);font-weight:800;font-size:17px}.cmp tr.dif td{font-weight:700}.cmp .up{color:#c0392b}.cmp .dn{color:#1f8a5b}
+@media(max-width:600px){.cmp td:not(:first-child){min-width:0}.cmp tr.tot td{font-size:15px;border-top:0}.cmp tr.tot{border-top:2px solid var(--ink)}}
 </style></head><body>
 
 <header class="band top"><div class="in">
@@ -145,7 +148,11 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 <tr><td><b style="color:var(--G)">GoHighLevel Starter</b></td><td class="num">≈ 2 134 Kč</td><td class="num">≈ 2 %</td><td>$97 × 22 Kč, plus Stripe; e-maily a AI navyše podľa spotreby</td></tr>
 <tr><td><b style="color:var(--coral)">Vlastná aplikácia</b></td><td class="num">≈ 2 000 Kč</td><td class="num">≈ 2 %</td><td>Hosting, e-maily, AI, plus platobná brána; bez jednorazového vývoja</td></tr>
 </tbody></table></div>
-<div class="card alt"><div class="fig"><svg id="ch" role="img" aria-label="Mesačné náklady podľa počtu predplatiteľov"></svg></div></div>
+<h3>Čo je v cene pri 100 predplatiteľoch po <span id="pr3">600 Kč</span></h3>
+<p class="sub" style="margin-top:0">Lacný paušál neznamená lacnú appku. Tu je, čo za tie peniaze naozaj dostaneš a čo treba dokúpiť, aby to fungovalo ako tvoja appka.</p>
+<div class="scroll"><table class="cmp stack"><thead><tr><th></th><th style="color:var(--F)">Forendors</th><th style="color:var(--K)">Kajabi Growth</th><th style="color:var(--G)">GoHighLevel Starter</th><th style="color:var(--G)">GoHighLevel ako tvoja appka</th><th class="L" style="color:var(--coral)">Vlastná aplikácia</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<p class="note">„Ako tvoja appka“ znamená: projektov bez limitu, appka pod tvojím menom v App Store a Google Play a AI asistent. To vlastná aplikácia obsahuje v základe. Jednorazový vývoj vlastnej aplikácie tu nie je, ten riešime zvlášť.</p>
+<div class="card alt" style="margin-top:22px"><div class="fig"><svg id="ch" role="img" aria-label="Mesačné náklady podľa počtu predplatiteľov"></svg></div></div>
 <p class="note">Vodorovne: koľko ľudí platí predplatné. Zvisle: koľko Kč z ich platieb mesačne odíde platforme a za platby.</p>
 <h3>Konkrétne čísla pri <span id="pr2">600 Kč</span> mesačne</h3>
 <div class="scroll"><table><thead><tr><th class="num">Predplatitelia</th><th class="num">Tržby mesačne</th><th class="num" style="color:var(--F)">Forendors</th><th class="num" style="color:var(--K)">Kajabi Growth</th><th class="num" style="color:var(--G)">GoHighLevel</th><th class="num" style="color:var(--coral)">Vlastná</th></tr></thead><tbody id="tb"></tbody></table></div>
@@ -253,8 +260,23 @@ $('#mx').innerHTML=rows.map(([n,f,k,l,s],i)=>`<tr><td>${n}${s?`<small>${s}</smal
 document.querySelectorAll('table.stack').forEach(t=>{const hd=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(hd[i])c.dataset.l=hd[i]}))});
 const s=$('#ch'),pr=$('#pr');
 const fmt=n=>Math.round(n).toLocaleString('sk-SK')+' Kč';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const CH=['Forendors','Kajabi Growth','GoHighLevel Starter','GoHighLevel ako tvoja appka','Vlastná aplikácia'];
+const drawCmp=p=>{$('#pr3').textContent=fmt(p);const n=100,rt=[.15,.03,.02,.02,.02];
+const R=[['Paušál platformy',[[0,'len provízia'],[4378,'$199 mesačne'],[2134,'$97, najviac 3 projekty'],[6534,'$297, projektov bez limitu'],[2000,'hosting, e-maily, AI']]],
+['Appka pod tvojím menom v App Store a Google Play',['nemá',['nie','až v pláne Pro, asi +4 400 Kč'],['nie','klientky majú appku GoHighLevel'],[10934,'white-label appka $497'],[200,'účty Apple a Google']]],
+['Platby od predplatiteľov',rt.map((r,i)=>[r*p*n,(i?'≈ ':'')+Math.round(r*100)+' %'+(i?' za kartu':' provízia')])],
+['AI asistent, e-maily a sekvencie',['nemá',['v cene','AI pomocník na texty'],[1100,'AI asistent od $50'],[1100,'AI asistent od $50'],['v paušále','vlastný AI agent']]],
+['Slovenčina a faktúry s DPH',[['čiastočne','česky, faktúruje Forendors'],'nie',['nenašli sme',''],['nenašli sme',''],'áno']],
+['Koučing po fázach, plán zo Zoomu, hlasovky',['nie','čiastočne',['treba poskladať','z automatizácií'],['treba poskladať','z automatizácií'],['áno','na mieru']]],
+['Jednorazovo na začiatku',['0','0',['nastavenie','často so špecialistom'],['nastavenie','často so špecialistom'],['vývoj appky','podľa rozsahu']]]];
+const tot=[0,1,2,3,4].map(i=>R.reduce((s,[,c])=>s+(Array.isArray(c[i])&&typeof c[i][0]==='number'?c[i][0]:typeof c[i]==='number'?c[i]:0),0));
+const cell=(v,i)=>{const[a,b]=Array.isArray(v)?v:[v,''];return `<td data-l="${CH[i]}"${i===4?' class="L"':''}>${typeof a==='number'?fmt(a):esc(a)}${b?`<small>${esc(b)}</small>`:''}</td>`};
+$('#cmp').innerHTML=R.map(([l,c])=>`<tr><td><b>${l}</b></td>${c.map(cell).join('')}</tr>`).join('')
++`<tr class="tot"><td>Spolu mesačne</td>${tot.map((t,i)=>`<td data-l="${CH[i]}"${i===4?' class="L"':''}>${fmt(t)}</td>`).join('')}</tr>`
++`<tr class="dif"><td>Oproti vlastnej aplikácii</td>${tot.map((t,i)=>{const d=t-tot[4];return `<td data-l="${CH[i]}"${i===4?' class="L"':''}>${i===4?'–':`<span class="${d>0?'up':'dn'}">${d>0?'o '+fmt(d)+' viac':'o '+fmt(-d)+' menej'}</span>`}</td>`}).join('')}</tr>`};
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p=+pr.value;$('#pro').textContent=fmt(p);$('#pr2').textContent=fmt(p);
-$('#tb').innerHTML=[20,50,100,150,200].map(n=>{const r=[.15*p*n,4378+.03*p*n,2134+.02*p*n,2000+.02*p*n],lo=Math.min(...r);return `<tr><td class="num">${n}</td><td class="num">${fmt(p*n)}</td>${r.map(v=>`<td class="num"${v===lo?' style="font-weight:800"':''}>${fmt(v)}</td>`).join('')}</tr>`}).join('');
+drawCmp(p);$('#tb').innerHTML=[20,50,100,150,200].map(n=>{const r=[.15*p*n,4378+.03*p*n,2134+.02*p*n,2000+.02*p*n],lo=Math.min(...r);return `<tr><td class="num">${n}</td><td class="num">${fmt(p*n)}</td>${r.map(v=>`<td class="num"${v===lo?' style="font-weight:800"':''}>${fmt(v)}</td>`).join('')}</tr>`}).join('');
 const N=200,m={l:W<520?58:76,r:W<520?14:150,t:18,b:48},w=W-m.l-m.r,h=H-m.t-m.b;
 const L=[['Forendors',n=>.15*p*n,'var(--F)'],['Kajabi Growth',n=>4378+.03*p*n,'var(--K)'],['GoHighLevel',n=>2134+.02*p*n,'var(--G)'],['Vlastná aplikácia',n=>2000+.02*p*n,'var(--coral)']];
 const mx=Math.max(...L.map(l=>l[1](N))),step=mx>20000?10000:5000,top=Math.ceil(mx/step)*step;
