@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forendors, Kajabi a návrh</title>
+<meta name="claude:search" content="Rozbor a porovnanie platforiem Forendors a Kajabi pre koučku: ako fungujú, poplatky, čo je ich jadro a čo im chýba. Obsahuje maticu funkcií, graf mesačných nákladov podľa počtu predplatiteľov a návrh vlastnej aplikácie, ktorá spojí predplatné, kurzy a koučing.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work document, calm, for a decision
+   IDEA a consultant's comparison sheet: conclusion, matrix, numbers, proposal
+   PICTURE the feature matrix with three columns of dots; a cost chart below
+   COLOUR white, aubergine ink and bands, coral for the proposal column
+   TYPE Plus Jakarta Sans 800 + 400
+   LAYOUT finding band on top, matrix full width, then two-column sections stacking on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15101a);--ink:light-dark(#1d1424,#f3eaf2);--mute:light-dark(#6e6175,#b5a6b8);--line:light-dark(#ece4ee,#2e2434);--card:light-dark(#faf6fa,#1e1724);--plum:light-dark(#3b1f4a,#2a1636);--coral:#ff6b4a;--blush:light-dark(#fbe7e1,#3a2229);--F:light-dark(#2d6cdf,#7aa7ff);--K:light-dark(#1f8a5b,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+.top{background:var(--plum);color:#fff}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:18px;max-width:68ch;color:#eadcee;margin:0}
+.lead b{color:#fff}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:26px}
+.kf div{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;font-size:15px;color:#eadcee}
+.kf b{display:block;color:#fff;font-size:22px;letter-spacing:-.01em}
+h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:18px 0 6px}
+p{max-width:70ch}
+.sub{color:var(--mute);margin:0 0 18px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.mx td:not(:first-child),.mx th:not(:first-child){text-align:center;width:8.5em}
+.mx th.L,.mx td.L{background:var(--blush)}
+.d{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid currentColor;vertical-align:middle}
+.d2{background:currentColor}.d1{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.d0{opacity:.35}
+.cF{color:var(--F)}.cK{color:var(--K)}.cL{color:var(--coral)}
+.leg{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mute);margin-top:10px}
+td small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{display:flex;align-items:center;gap:10px}
+.tagF,.tagK{display:inline-block;width:14px;height:14px;border-radius:4px;flex:none}
+.tagF{background:var(--F)}.tagK{background:var(--K)}
+ul{padding-left:20px;margin:6px 0}li{margin-bottom:5px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.alt{background:var(--card)}
+.fig{position:relative;height:360px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;fill:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;font-size:15px}
+.ctl input[type=range]{width:200px;accent-color:var(--coral)}
+.ctl output{font-weight:800;white-space:nowrap}
+.gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gap div{border-radius:16px;padding:18px;background:var(--card);border:1px solid var(--line)}
+.mod{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.mod div{border-radius:16px;padding:18px;border:1px solid var(--line)}
+.mod div:first-child{background:var(--plum);color:#fff;border:0}
+.mod h3{margin-top:0}
+.ladder{display:flex;align-items:flex-end;gap:8px;margin:18px 0 6px}
+.ladder div{flex:1;background:var(--coral);color:#fff;border-radius:10px 10px 0 0;padding:10px;font-size:14px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end}
+.ladder b{font-size:15px}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:800px){.two,.gap{grid-template-columns:minmax(0,1fr)}.ladder{flex-direction:column;align-items:stretch}.ladder div{height:auto!important;border-radius:10px}}
+@media(max-width:600px){table{font-size:14px}.mx td:not(:first-child),.mx th:not(:first-child){width:3.2em;padding:8px 4px}.mx th{font-size:13px}.fig{height:300px}}
+</style></head><body>
+
+<header class="band top"><div class="in">
+<h1>Lucia, toto je návrh vašej aplikácie</h1>
+<p class="lead"><b>Forendors je predplatné za obsah, Kajabi je obchod s kurzami a koučingom.</b> Potrebujete oboje naraz a k tomu vec, ktorú nemá ani jedno: koučing po fázach, kde z hovoru vznikne plán a váš tím vidí, kto potrebuje pozornosť. Preto vám odporúčam vlastnú aplikáciu, ktorá spojí jadro oboch. <a href="https://katarinabrics-eng.github.io/clenskazona-navrh/" style="color:#fff">Klikací prototyp si môžete vyskúšať tu.</a></p>
+<div class="kf">
+<div><b>15 až 20 %</b>berie Forendors z každej platby</div>
+<div><b>$143 až $499</b>mesačne stojí Kajabi, bez provízie z tržieb</div>
+<div><b>od ~60</b>predplatiteľov pri 600 Kč je Forendors drahší ako Kajabi</div>
+<div><b>0 z 2</b>platforiem robí plán zo Zoom prepisu</div>
+</div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>Čo kto vie</h2>
+<p class="sub">Podľa ich verejných stránok k 10. 12. 2026. Návrh je vaša vlastná aplikácia.</p>
+<div class="scroll"><table class="mx"><thead><tr><th>Funkcia</th><th>Forendors</th><th>Kajabi</th><th class="L">Návrh</th></tr></thead><tbody id="mx"></tbody></table></div>
+<div class="leg"><span><i class="d d2"></i> má</span><span><i class="d d1"></i> čiastočne alebo len vo vyššom pláne</span><span><i class="d d0"></i> nemá</span></div>
+</div></section>
+
+<section class="band alt"><div class="in two">
+<div class="card" style="background:var(--bg)"><h2><i class="tagF"></i>Forendors</h2>
+<p><b>Čo to je:</b> česká platforma, kde tvorcovia predávajú predplatné svojim podporovateľom. Podobne ako Patreon alebo HitHit, ale na pravidelnú mesačnú podporu namiesto jednorazovej zbierky. Silná je hlavne pri podcastoch a videách.</p>
+<h3>Na čom zarába</h3>
+<ul><li>Predplatné mesačne alebo na 3, 6, 12 mesiacov: 15 % provízia</li><li>Jednorazová podpora, odomknutie príspevku, séria: 20 %</li><li>Žiadny mesačný poplatok, platba, faktúry aj hosting sú v provízii</li><li>Výplata mesačne, až do 60 dní po konci mesiaca, iba na český účet</li></ul>
+<h3>Gro</h3><p>Vzťah tvorca a podporovatelia: pravidelný príjem za priebežne pribúdajúci obsah, bez starostí s technikou. Má appku pre iPhone aj Android, livestreamy, podcast cez RSS, komentáre a súkromné správy (iba pre predplatiteľov).</p>
+<h3>Vzor, ktorý sa vám páči: Sacred Space</h3><p>Cudzí projekt na Forendors. Jedno predplatné od 600 Kč mesačne: raz mesačne živé vysielanie s otázkami (90 min), raz mesačne vedená prax (~40 min), raz týždenne video alebo článok a možnosť pýtať sa.</p>
+<h3>Chýba</h3><ul><li>Kurzy s lekciami, postupom a certifikátmi</li><li>Koučing 1:1, rezervácie, kalendár</li><li>Vlastná značka, doména, predajné stránky, e-mailové sekvencie</li><li>Komunitný priestor (rieši sa cez Discord)</li><li>Dáta a klienti patria na platformu, nie do vlastného systému</li></ul>
+</div>
+<div class="card" style="background:var(--bg)"><h2><i class="tagK"></i>Kajabi</h2>
+<p><b>Čo to je:</b> americká platforma všetko v jednom pre expertov: web, predajné stránky, kurzy, členstvá, koučing, komunita a e-maily. Podobne ako eSchool, ale širšia a s marketingom.</p>
+<h3>Na čom zarába</h3>
+<ul><li>Mesačný paušál, z tržieb si nič neberie</li><li>Platby kartou cez Kajabi Payments, v USA 2,7 až 2,9 % + 30 centov, inde podľa krajiny</li><li>Pri vlastnej platobnej bráne ešte 0,5 až 2 % podľa plánu</li></ul>
+<div class="scroll"><table><thead><tr><th>Plán</th><th class="num">ročne / mes</th><th class="num">produkty</th><th class="num">kontakty</th><th class="num">admini</th></tr></thead><tbody>
+<tr><td>Basic</td><td class="num">$143</td><td class="num">5</td><td class="num">2 500</td><td class="num">2</td></tr>
+<tr><td>Growth</td><td class="num">$199</td><td class="num">50</td><td class="num">25 000</td><td class="num">11</td></tr>
+<tr><td>Pro</td><td class="num">$399</td><td class="num">bez limitu</td><td class="num">100 000</td><td class="num">26</td></tr></tbody></table></div>
+<p class="note">Pri mesačnej platbe $179 / $249 / $499.</p>
+<h3>Gro</h3><p>Predaj digitálnych produktov a marketing okolo nich: lievik od predajnej stránky cez e-maily po platbu, potom kurz, členstvo alebo koučing. Má aj Backstage s hlasovkami a správami pre klientov a AI pomocníka na texty a ponuky.</p>
+<h3>Chýba</h3><ul><li>Čeština a slovenčina, ceny v Kč (na stránkach sme ich nenašli)</li><li>Vlastná appka v App Store až v pláne Pro</li><li>Koučing nie je v mobilnej appke, len v prehliadači</li><li>Plán zo Zoom prepisu, fázy spolupráce, prehľad pre tím</li></ul>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Koľko stojí platforma pri predplatnom napríklad 600 Kč</h2>
+<p class="sub">Mesačné náklady na platformu a platby podľa počtu predplatiteľov. 600 Kč je cena Sacred Space, posuňte ju na cenu, ktorú si zvolíte vy.</p>
+<div class="ctl"><label for="pr">Cena predplatného</label><input type="range" id="pr" min="200" max="1500" step="50" value="600"><output id="pro">600 Kč</output></div>
+<div class="scroll"><table style="margin-bottom:18px"><thead><tr><th>Platforma</th><th class="num">Paušál mesačne</th><th class="num">Z každej platby</th><th>Ako sa počíta</th></tr></thead><tbody>
+<tr><td><b style="color:var(--F)">Forendors</b></td><td class="num">0 Kč</td><td class="num">15 %</td><td>Len provízia, platobná brána je v nej</td></tr>
+<tr><td><b style="color:var(--K)">Kajabi Growth</b></td><td class="num">≈ 4 378 Kč</td><td class="num">≈ 3 %</td><td>$199 pri ročnej platbe × 22 Kč, plus poplatok za kartu</td></tr>
+<tr><td><b style="color:var(--coral)">Vlastná aplikácia</b></td><td class="num">≈ 2 000 Kč</td><td class="num">≈ 2 %</td><td>Hosting, e-maily, AI, plus platobná brána; bez jednorazového vývoja</td></tr>
+</tbody></table></div>
+<div class="card alt"><div class="fig"><svg id="ch" role="img" aria-label="Mesačné náklady podľa počtu predplatiteľov"></svg></div></div>
+<p class="note">Vodorovne: koľko ľudí platí predplatné. Zvisle: koľko Kč z ich platieb mesačne odíde platforme a za platby.</p>
+<h3>Konkrétne čísla pri <span id="pr2">600 Kč</span> mesačne</h3>
+<div class="scroll"><table><thead><tr><th class="num">Predplatitelia</th><th class="num">Tržby mesačne</th><th class="num" style="color:var(--F)">Forendors</th><th class="num" style="color:var(--K)">Kajabi Growth</th><th class="num" style="color:var(--coral)">Vlastná</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Odhady: kurz 22 Kč za dolár; poplatky za kartu pri Kajabi v ČR a SK nie sú zverejnené, rátam ~3 %. Forendors podľa cenníka 15 % z predplatného. Kajabi a vlastná aplikácia vedia okrem predplatného aj kurzy, koučing a e-maily, Forendors nie.</p>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Čo nemá nikto z nich a vy to potrebujete</h2>
+<div class="gap">
+<div><h3>Koučing po fázach</h3>Vstupná konzultácia, Fáza 2 mentoring a ďalej. Každá klientka vidí, kde je a čo ju čaká, a ďalšia fáza sa jej ponúkne vo vhodnej chvíli.</div>
+<div><h3>Plán zo Zoom hovoru</h3>Po konzultácii príde prepis, AI z neho spraví zhrnutie, úlohy a prioritu. Koučka to len skontroluje. Toto nevie ani Forendors, ani Kajabi.</div>
+<div><h3>Prehľad pre vás a tím</h3>Kto čaká na odpoveď, kto zaspal, kto má záujem o ďalšiu fázu. Úlohy medzi sebou a tlačidlo postrčiť.</div>
+</div>
+<p style="margin-top:18px">Bežné členské sekcie (WordPress pluginy, eSchool a podobné) zvládnu kurzy a prístupy, ale nemajú predplatné komunitu v štýle Forendors, appku s notifikáciami ani nič z týchto troch vecí.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Návrh: jeden kompletný systém, osem častí</h2>
+<p class="sub">Z Forendors berieme predplatné za obsah, z Kajabi kurzy, koučing a e-maily, navrch váš spôsob práce, pracovnú plochu na mieru a vlastné financie.</p>
+<div class="mod">
+<div><h3>Členská komunita</h3><ul><li>Mesačné predplatné, aj ako darček</li><li>Živé vysielania s otázkami, vedené praxe, pravidelné videá</li><li>Komentáre a otázky priamo v appke</li></ul></div>
+<div><h3>Kurzy a certifikáty</h3><ul><li>Lekcie, postup, pracovné listy</li><li>Odznaky a certifikát absolventky</li><li>Predaj jednotlivo alebo v predplatnom</li></ul></div>
+<div><h3>Koučing 1:1</h3><ul><li>Rezervácia a platba konzultácie</li><li>Zoom prepis, AI plán, hlasovky</li><li>Fázy spolupráce a ďalší krok</li></ul></div>
+<div><h3>Administrácia</h3><ul><li>Kto potrebuje pozornosť</li><li>Tímový kalendár a úlohy</li><li>Funnel, predplatitelia, aktivita</li></ul></div>
+<div><h3>Pracovná plocha na mieru</h3><ul><li>Úvodný dotazník a vzory podľa štýlu práce alebo Human Designu</li><li>Nástenka, úlohy, notifikácie a tón AI sa prispôsobia</li></ul></div>
+<div><h3>Komunita a profily</h3><ul><li>Profil každej členky, príspevky, reakcie</li><li>Skupinový chat a kanály podľa tém a fáz</li><li>Moderovanie, nahlasovanie, súkromie</li></ul></div>
+<div><h3>Kvízy, hry, súťaže, darčeky</h3><ul><li>Kvízy po lekciách, koleso inšpirácie na každý deň</li><li>Výzvy a súťaže s rebríčkom a žrebovaním</li><li>Darčeky členkám automaticky (narodeniny, 3 mesiace) a darovanie členstva kamarátke</li></ul></div>
+<div><h3>Faktúry, financie, e-maily</h3><ul><li>Faktúra sa vystaví sama po platbe, export pre účtovníčku</li><li>Prehľad tržieb podľa produktov a mesiacov</li><li>E-maily a sekvencie píše AI agent, vy ich schvaľujete</li></ul></div>
+</div>
+<h3 style="margin-top:28px">Pracovná plocha podľa toho, ako klientka funguje</h3>
+<p>Pri registrácii klientka vyplní krátky dotazník (alebo zadá dátum, čas a miesto narodenia pre Human Design). Systém jej priradí vzor a ten určí, ako vyzerá nástenka, ako sa podávajú úlohy a ako jej píše AI aj notifikácie. Vzor si môže kedykoľvek zmeniť, koučka ho môže upraviť.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Vzor</th><th>Nástenka</th><th>Úlohy</th><th>Notifikácie a AI</th></tr></thead><tbody>
+<tr><td><b>Krok za krokom</b><small>napr. pri ADHD</small></td><td>Jedna vec na dnes, nič navyše</td><td>Malé kroky po 10 až 15 minút, časovač, okamžitá odmena</td><td>Krátke, častejšie, s ľahkým humorom</td></tr>
+<tr><td><b>Systematička</b></td><td>Celý plán, kalendár, percentá</td><td>Kompletný zoznam s termínmi a závislosťami</td><td>Týždenný prehľad, menej vyrušovania</td></tr>
+<tr><td><b>Počúvajúca</b></td><td>Hlasovky a audio navrchu</td><td>Zadanie aj zhrnutie ako krátka nahrávka</td><td>Hlasové správy namiesto textu</td></tr>
+<tr><td><b>Generátor</b><small>Human Design</small></td><td>Otázky áno alebo nie, čo ťa teraz baví</td><td>Ponuky na výber, nie príkazy</td><td>„Cítiš pri tom áno?“</td></tr>
+<tr><td><b>Projektor</b><small>Human Design</small></td><td>Pozvania, uznanie, oddych</td><td>Menej úloh, viac pozornosti na jednu</td><td>Nepýtať sa často, pozývať</td></tr>
+</tbody></table></div>
+<p class="note">Vzory nie sú diagnóza. Human Design je duchovný nástroj, nie vedecky overená metóda, a ADHD si klientka uvádza sama, ak chce. Ide len o to, aby jej informácie prišli vo forme, ktorá jej sedí. Vzory a ich pravidlá nastavíte vy.</p>
+<h3 style="margin-top:28px">Rebrík spolupráce</h3>
+<div class="ladder">
+<div style="height:70px;opacity:.55"><b>Zadarmo</b>ukážky, newsletter, webinár</div>
+<div style="height:100px;opacity:.7"><b>Komunita</b>mesačné predplatné</div>
+<div style="height:130px;opacity:.8"><b>Kurzy</b>jednorazovo</div>
+<div style="height:160px;opacity:.9"><b>Konzultácia</b>vstupná alebo platená</div>
+<div style="height:190px"><b>Fáza 2 a ďalej</b>riadený mentoring</div>
+</div>
+<p class="note">Ceny jednotlivých stupňov doplníte vy.</p>
+<div class="two" style="margin-top:28px">
+<div><h3>Prečo vlastná a nie Kajabi</h3><ul><li>Slovenčina a čeština všade, platby v Kč aj € (Stripe alebo GoPay)</li><li>Vlastná značka a appka s notifikáciami od začiatku</li><li>Žiadna provízia z tržieb, klientky a dáta patria vám</li><li>Funkcie, ktoré nikto iný nemá: Zoom → AI plán, fázy, tímový prehľad, pracovná plocha na mieru</li><li>Všetko na jednom mieste: obsah, klientky, komunita, e-maily, faktúry aj financie</li></ul></div>
+<div><h3>Na čo myslieť</h3><ul><li>Celý systém je väčší projekt: stavať po etapách, prvá verzia 6 až 8 týždňov, kompletný systém skôr 4 až 6 mesiacov</li><li>E-maily: bez Ecomailu áno, ale potrebujeme odosielaciu službu (napr. Amazon SES alebo Resend), nastavenú doménu (SPF, DKIM, DMARC), súhlasy a odhlásenie jedným klikom</li><li>Faktúry musia spĺňať zákon v ČR aj SK (číselné rady, DPH ak je platiteľka, e-faktúry); pravidlá overiť s účtovníčkou</li><li>Komunita potrebuje moderovanie a pravidlá</li><li>Súťaže: účasť zadarmo a jasné pravidlá žrebovania; platená účasť by bola lotéria, ktorú zákon reguluje</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt"><div class="in">
+<h2>Pár otázok pre vás</h2><p class="sub">Vaše odpovede nám pomôžu nastaviť rozsah a cenu prvej verzie.</p>
+<ul><li>Čo konkrétne sa vám na Sacred Space páči: forma predplatného, živé vysielania, vedené praxe, komunita?</li><li>Chcete mať vlastnú komunitu s predplatným? Za akú cenu by ste ju videli?</li><li>Koľko klientok máte dnes v koučingu a koľko ľudí vám pomáha v tíme?</li><li>Ktoré vzory pracovnej plochy sú pre vaše klientky najdôležitejšie, napríklad ADHD alebo typy Human Designu?</li><li>Aké darčeky, súťaže či kvízy by ste chceli dávať, a ako často?</li><li>Ktoré kurzy už máte hotové a kde ich máte dnes?</li><li>Chcete predávať aj na Slovensku v eurách?</li><li>Aké nástroje dnes používate na e-maily, kalendár, platby a faktúry?</li></ul>
+<p class="note">Zdroje: forendors.cz (cenník, FAQ, VOP, profil sacred.space), kajabi.com (cenník, coaching, communities, cofounder), 10. 12. 2026. Údaje Kajabi sú z jeho marketingových stránok. Čísla v grafe sú orientačné odhady.</p>
+</div></section>
+
+<script>{
+const $=s=>document.querySelector(s);
+const rows=[['Predplatné, členstvo',2,2,2],['Slovenčina, čeština, platby v Kč a €',1,0,2,'Forendors: česky, výplata len na český účet'],['Mobilná appka s notifikáciami',2,1,2,'Kajabi: vlastná appka len v Pro'],['Livestreamy, videá, podcast',2,2,2],['Kurzy s lekciami a postupom',0,2,2],['Certifikáty a odznaky',0,1,2,'Kajabi: testy a gamifikácia v komunite'],['Komunita a diskusia',1,2,2,'Forendors: komentáre a Discord'],['Koučing 1:1 a rezervácie',0,2,2],['Hlasovky klientka a koučka',0,1,2,'Kajabi Backstage'],['AI plán zo Zoom prepisu',0,0,2],['Fázy spolupráce, ďalší krok',0,1,2,'Kajabi: upsell po sedení'],['E-maily, lieviky, predajné stránky',1,2,2],['Tímový prehľad, kto čaká na odpoveď',0,1,2],['Pracovná plocha na mieru klientky',0,0,2,'Podľa štýlu práce alebo Human Designu'],['Komunitný chat a profily členov',1,2,2,'Forendors: správy len medzi predplatiteľmi'],['Fakturácia a prehľad financií',1,1,2,'Forendors faktúruje za vás, Kajabi má prehľad tržieb'],['Vlastné e-maily s AI agentom',1,1,2,'Kajabi: AI pomáha s textami'],['Kvízy, hry, súťaže, darčeky',1,1,2,'Forendors: darované predplatné; Kajabi: testy a výzvy v komunite'],['Vlastná značka a doména',0,1,2],['Bez provízie z tržieb',0,2,2]];
+const dot=(v,c)=>`<i class="d d${v} ${c}" aria-label="${['nemá','čiastočne','má'][v]}"></i>`;
+$('#mx').innerHTML=rows.map(([n,f,k,l,s])=>`<tr><td>${n}${s?`<small>${s}</small>`:''}</td><td>${dot(f,'cF')}</td><td>${dot(k,'cK')}</td><td class="L">${dot(l,'cL')}</td></tr>`).join('');
+const s=$('#ch'),pr=$('#pr');
+const fmt=n=>Math.round(n).toLocaleString('sk-SK')+' Kč';
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p=+pr.value;$('#pro').textContent=fmt(p);$('#pr2').textContent=fmt(p);
+$('#tb').innerHTML=[20,50,100,150,200].map(n=>{const r=[.15*p*n,4378+.03*p*n,2000+.02*p*n],lo=Math.min(...r);return `<tr><td class="num">${n}</td><td class="num">${fmt(p*n)}</td>${r.map(v=>`<td class="num"${v===lo?' style="font-weight:800"':''}>${fmt(v)}</td>`).join('')}</tr>`}).join('');
+const N=200,m={l:W<520?58:76,r:W<520?14:150,t:18,b:48},w=W-m.l-m.r,h=H-m.t-m.b;
+const L=[['Forendors',n=>.15*p*n,'var(--F)'],['Kajabi Growth',n=>4378+.03*p*n,'var(--K)'],['Vlastná aplikácia',n=>2000+.02*p*n,'var(--coral)']];
+const mx=Math.max(...L.map(l=>l[1](N))),step=mx>20000?10000:5000,top=Math.ceil(mx/step)*step;
+const x=n=>m.l+n/N*w,y=v=>m.t+h-v/top*h;let g='';
+for(let v=0;v<=top;v+=step)g+=`<line x1="${m.l}" x2="${m.l+w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+5}" text-anchor="end">${v.toLocaleString('sk-SK')}</text>`;
+for(let n=0;n<=N;n+=W<520?100:50)g+=`<text x="${x(n)}" y="${H-24}" text-anchor="middle">${n}</text>`;
+const fk=4378/(.15*p-.03*p);
+if(fk<N)g+=`<line x1="${x(fk)}" x2="${x(fk)}" y1="${m.t}" y2="${m.t+h}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${x(fk)+6}" y="${m.t+16}">od ${Math.ceil(fk)} predplatiteľov je Forendors drahší</text>`;
+L.forEach(([n,f,c],i)=>{g+=`<line x1="${x(0)}" y1="${y(f(0))}" x2="${x(N)}" y2="${y(f(N))}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
+const ly=y(f(N))+(i===1?-8:i===2?16:0);g+=W<520?'':`<text x="${x(N)+8}" y="${ly+5}" style="fill:${c};font-weight:700">${n}</text>`});
+g+=`<text x="${m.l+w/2}" y="${H-3}" text-anchor="middle" style="font-size:13px;fill:var(--mute)">počet predplatiteľov</text>`;
+if(W<520)g+=L.map(([n,,c],i)=>`<text x="${m.l+6}" y="${m.t+40+i*18}" style="fill:${c};font-weight:700">${n}</text>`).join('');
+s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);pr.addEventListener('input',draw);
+}</script>
+</body></html>

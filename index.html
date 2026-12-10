@@ -115,6 +115,28 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .yn button[aria-pressed=true]{background:var(--coral);color:#fff;border-color:var(--coral)}
 .lt{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.lt:first-of-type{border-top:0}
 .lt .play{width:36px;height:36px;font-size:13px}
+/* games & gifts */
+.gz-h{margin-top:40px;padding-top:36px;border-top:1px solid var(--line)}
+.gz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gc{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.gc h3{font-size:20px;margin:0 0 12px}
+.qo{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px inherit;border-radius:12px;padding:11px 14px;margin-bottom:8px;min-height:44px;cursor:pointer}
+.qo.ok{background:#e3f4ec;border-color:var(--ok);color:#14543a}.qo.no{background:#ffe1d9;border-color:#d9472b;color:#8a2a17}
+.wh{position:relative;width:min(260px,100%);margin:0 auto 12px;aspect-ratio:1}
+.wh svg{width:100%;height:100%;transition:transform 3.2s cubic-bezier(.17,.67,.2,1)}
+.ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border:12px solid transparent;border-top:20px solid var(--ink);z-index:2}
+.lbr{display:grid;grid-template-columns:2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:15px;padding:5px 0}
+.lbr .bar{height:10px}.lbr.you{font-weight:800}.lbr em{font-style:normal;text-align:right;white-space:nowrap}
+.box{display:grid;justify-items:center;gap:6px;width:100%;background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:16px;color:var(--ink);font:600 15px inherit;cursor:pointer}
+.box:hover svg{transform:rotate(-4deg)}.box svg{transition:transform .2s}
+.gin{width:100%;font:16px inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--ink)}
+.gcard{margin-top:12px;border-radius:14px;background:var(--plum);color:#fff;padding:18px;text-align:center}
+.gcard b{display:block;font-size:22px;margin:4px 0}
+.seg{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.seg label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.seg select{font:16px inherit;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--bg);color:var(--ink);min-height:44px}
+@media(prefers-reduced-motion:reduce){.wh svg{transition:none}}
+@media(max-width:800px){.gz{grid-template-columns:minmax(0,1fr)}}
 /* achievements */
 .nav{grid-template-columns:repeat(5,1fr)}
 .bdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;text-align:center}
@@ -161,6 +183,7 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 <header class="band top"><div class="in">
 <h1>Členská zóna pre klientky Lucie</h1>
 <p>Návrh aplikácie: z každej konzultácie na Zoome vznikne klientke plán s úlohami, AI jej ukáže prioritu na dnes a tím má v administrácii prehľad, kto potrebuje pozornosť.</p>
+<p style="margin:-10px 0 22px"><a href="https://katarinabrics-eng.github.io/clenskazona-navrh/rozbor.html" style="color:#fff;font-weight:700">Rozbor Forendors a Kajabi a celý návrh →</a></p>
 <nav class="tabs" id="tabs"><a href="#klient">Klientka (mobil)</a><a href="#admin">Lucia a tím</a><a href="#tok">Ako to funguje</a></nav>
 </div></header>
 
@@ -196,6 +219,14 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 <div class="rule"><b>Míľnik</b><span>Prvá klientka, dokončená fáza, absolventka mentoringu</span></div>
 </div>
 </div>
+<div class="gz-h"><h2>Kvízy, hry, súťaže a darčeky</h2><p class="sub">Aby sa klientky do zóny vracali aj pre radosť. Všetko si vyskúšaj.</p></div>
+<div class="gz">
+<div class="gc"><div class="k">Kvíz po lekcii</div><h3>Hodnota, nie hodiny</h3><div id="qz"></div></div>
+<div class="gc"><div class="k">Hra na dnes</div><h3>Koleso inšpirácie</h3><div class="wh"><div class="ptr"></div><svg id="whs" viewBox="0 0 200 200"></svg></div><div style="text-align:center"><button class="btn" id="spin">Zatočiť</button><p id="whr" class="sub" style="margin:10px 0 0;min-height:1.6em"></p></div></div>
+<div class="gc"><div class="k">Súťaž</div><h3>Decembrová výzva: 21 dní malých krokov</h3><p style="font-size:15px;margin:0 0 10px">Kto splní aspoň 15 dní, je v žrebovaní o 3 konzultácie s Luciou zdarma. Účasť je zadarmo.</p><div id="lb"></div><button class="btn" id="day" style="margin-top:10px">Splniť dnešný deň</button></div>
+<div class="gc"><div class="k">Darčeky</div><h3>Darček od Lucie</h3><div id="gift"><button class="box" id="open" aria-label="Otvoriť darček"><svg viewBox="0 0 120 100" width="120"><rect x="14" y="40" width="92" height="56" rx="6" fill="#ff6b4a"/><rect x="8" y="28" width="104" height="18" rx="5" fill="#3b1f4a"/><rect x="54" y="28" width="12" height="68" fill="#fbe7e1"/><path d="M60 28c-14-22-34-14-26-2 4 5 18 3 26 2zM60 28c14-22 34-14 26-2-4 5-18 3-26 2z" fill="none" stroke="#3b1f4a" stroke-width="5"/></svg><span>Ťukni a otvor</span></button></div>
+<h3 style="margin-top:18px">Daruj členstvo kamarátke</h3><form id="gf"><label for="gn" class="sub" style="display:block;margin:0 0 4px">Meno kamarátky</label><input id="gn" class="gin" placeholder="napr. Zuzka"><div class="yn"><button type="button" data-m="1" aria-pressed="true">1 mesiac</button><button type="button" data-m="3" aria-pressed="false">3 mesiace</button></div><button class="btn" style="margin-top:10px;width:100%">Pripraviť darčekovú kartu</button></form><div id="gcard"></div></div>
+</div>
 </div></section>
 
 <section class="band" id="v-admin" hidden><div class="in">
@@ -207,6 +238,8 @@ td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 <h3 style="margin-top:20px">Notifikácie pre Luciu</h3><ul class="feed" id="feed"></ul></div>
 </div>
 <div class="panel"><h2>Tímový kalendár a úlohy</h2><p class="sub">Úlohy si zadávate navzájom, Lucia vidí všetko. <span class="chip L">Lucia</span><span class="chip Z">Zuzana, asistentka</span><span class="chip M">Martina, koučka</span></p><div class="cal" id="cal"></div></div>
+<div class="panel" style="margin-top:22px"><h2>Darčeky, súťaže a kvízy</h2><p class="sub">Lucia pošle darček skupine členiek alebo ho nastaví automaticky, napríklad k narodeninám či k 3 mesiacom členstva. Súťaže a kvízy pripraví v administrácii, AI pomôže s otázkami z lekcií.</p>
+<div class="seg"><label for="gwhat">Darček<select id="gwhat"><option>Meditácia Nový začiatok</option><option>Zľava 20 % na Fázu 2</option><option>Konzultácia 30 min zdarma</option><option>Bonusový webinár</option></select></label><label for="gseg">Komu<select id="gseg"><option>Všetky členky (38)</option><option>Fáza 1 (14)</option><option>Narodeniny v decembri (3)</option><option>3 mesiace v členstve (6)</option><option>Neaktívne 14 dní (5)</option></select></label><button class="btn" id="sendg">Naplánovať darček</button></div></div>
 </div></section>
 
 <section class="band" id="v-tok" hidden><div class="in">
@@ -330,6 +363,31 @@ const p=e.target.closest('[data-play]');if(p){const w=p.nextElementSibling;const
 if(e.target.closest('[data-join]')){e.target.textContent='Prihlásená ✓';e.target.disabled=true;toast('Pripomienku pošleme hodinu pred webinárom')}
 if(e.target.closest('[data-offer]'))toast('Lucii príde notifikácia: Petra má záujem o Fázu 2')});
 render();side();
+/* quiz */
+const Q=[['Z čoho počítaš cenu balíka?',['Z hodín, ktoré tomu venuješ','Z výsledku, ktorý klientka získa','Z cien konkurencie'],1],['Čo pomáha klientke povedať áno?',['Dlhý zoznam všetkého, čo dostane','Jasný výsledok a termín','Čo najnižšia cena'],1],['Kedy hovoriť o cene?',['Keď klientka pochopí hodnotu','Hneď v prvej vete','Radšej vôbec nie písomne'],0]];
+let qi=0,qs=0;
+const quiz=()=>{const q=$('#qz');if(qi>=Q.length){q.innerHTML=`<div class="gcard"><span>Výsledok</span><b>${qs} z ${Q.length}</b>${qs===Q.length?'Výborne, lekcia sedí!':'Pozri si lekciu ešte raz, oplatí sa.'}</div><button class="btn g" id="qr" style="margin-top:10px">Skúsiť znova</button>`;return}
+const [t,o]=Q[qi];q.innerHTML=`<p class="sub" style="margin:0 0 8px">Otázka ${qi+1} z ${Q.length}</p><b style="display:block;margin-bottom:10px">${t}</b>${o.map((x,i)=>`<button class="qo" data-q="${i}">${x}</button>`).join('')}`};
+$('#qz').addEventListener('click',e=>{if(e.target.id==='qr'){qi=0;qs=0;quiz();return}const b=e.target.closest('[data-q]');if(!b||b.disabled)return;const ok=+b.dataset.q===Q[qi][2];$('#qz').querySelectorAll('.qo').forEach((x,i)=>{x.disabled=true;if(i===Q[qi][2])x.classList.add('ok')});if(!ok)b.classList.add('no');if(ok)qs++;setTimeout(()=>{qi++;quiz();if(qi===Q.length&&qs===Q.length)toast('Kvíz na 100 %. Nový odznak: Kvízová hviezda')},900)});
+quiz();
+/* wheel */
+const W6=['Dych 4-7-8','3 vďaky','10 min von','Odvážna správa','Ticho a čaj','Pochváľ sa'],WC=['#ff6b4a','#3b1f4a','#e9a83b','#1f8a5b','#7b4fb8','#d94f6e'];
+const pt=(a,r)=>[100+r*Math.cos((a-90)*Math.PI/180),100+r*Math.sin((a-90)*Math.PI/180)];
+$('#whs').innerHTML=W6.map((t,i)=>{const[a,b]=pt(i*60,96),[c,d]=pt(i*60+60,96),[x,y]=pt(i*60+30,57),m=i*60+30,ro=m>180?m+90:m-90;return `<path d="M100 100L${a} ${b}A96 96 0 0 1 ${c} ${d}Z" fill="${WC[i]}"/><text x="${x}" y="${y}" fill="#fff" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(${ro} ${x} ${y})">${t}</text>`}).join('')+'<circle cx="100" cy="100" r="14" fill="#fff"/>';
+let rot=0;
+$('#spin').addEventListener('click',()=>{const k=Math.floor(Math.random()*6);rot+=1440+((360-(k*60+30)-rot%360)+360)%360;$('#whs').style.transform=`rotate(${rot}deg)`;$('#whr').textContent='';setTimeout(()=>{$('#whr').innerHTML=`Tvoja dnešná praxa: <b>${W6[k]}</b>`},3300)});
+/* challenge */
+const LB=[['Jana',12],['Eva',11],['Petra (ty)',9],['Simona',8],['Lenka',6]];let doneToday=false;
+const lb=()=>{const s=[...LB].sort((a,b)=>b[1]-a[1]);$('#lb').innerHTML=s.map(([n,v],i)=>`<div class="lbr${n.includes('ty')?' you':''}"><span>${i+1}.</span><div><div class="row" style="margin:0 0 3px"><span>${n}</span></div><div class="bar"><span style="width:${v/21*100}%;${v>=15?'background:var(--ok)':''}"></span></div></div><em>${v}/21</em></div>`).join('')};
+$('#day').addEventListener('click',e=>{if(doneToday)return;doneToday=true;LB[2][1]++;lb();e.target.textContent='Dnešný deň splnený ✓';e.target.disabled=true;toast('Výborne! Do žrebovania ti chýba 5 dní')});lb();
+/* gifts */
+$('#open').addEventListener('click',()=>{$('#gift').innerHTML=`<div class="gcard"><span>Darček od Lucie pre teba</span><b>Meditácia Nový začiatok</b>12 minút · a zľava 20 % na Fázu 2 do 31. 12.<div style="margin-top:12px"><button class="btn" id="gplay">Pustiť meditáciu</button></div></div>`});
+$('#gift').addEventListener('click',e=>{if(e.target.id==='gplay'){e.target.textContent='Prehráva sa…';e.target.disabled=true}});
+let gm=1;
+$('#gf').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;gm=+b.dataset.m;$('#gf').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#gf').addEventListener('submit',e=>{e.preventDefault();const n=$('#gn').value.trim()||'kamarátka';$('#gcard').innerHTML=`<div class="gcard"><span>Darčeková karta</span><b>${esc(n)}, máš darček!</b>${gm===1?'1 mesiac':'3 mesiace'} v členskej zóne od Petry<br><small style="color:#e6d6ea">V hotovej aplikácii kamarátke príde e-mail s kartou a platí ju Petra.</small></div>`});
+/* admin gifts */
+$('#sendg').addEventListener('click',e=>{const s=$('#gseg'),g=$('#gwhat');e.target.textContent='Naplánované ✓';e.target.disabled=true;toast(`${g.options[g.selectedIndex].text} → ${s.options[s.selectedIndex].text}`)});
 const vzUI=()=>{$('#vz').innerHTML=Object.entries(VZ).map(([k,[n,s]])=>`<button role="radio" aria-checked="${k===vz}" data-vz="${k}">${n}${s?` <small>${s}</small>`:''}</button>`).join('');$('#vzd').textContent=VZ[vz][2];
 $('#pushes').innerHTML=PU[vz].map(([i,t,s,d])=>`<div class="push"><div class="ic">${i}</div><div><b>${t}</b><span>${s}</span></div><time>${d}</time></div>`).join('')};
 $('#vz').addEventListener('click',e=>{const b=e.target.closest('[data-vz]');if(!b)return;vz=b.dataset.vz;if(timer){clearInterval(timer);timer=null}cur='dnes';vzUI();render()});
