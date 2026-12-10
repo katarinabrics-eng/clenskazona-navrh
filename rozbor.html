@@ -156,6 +156,14 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 <p class="sub" style="margin-top:0">Lacný paušál neznamená lacnú appku. Tu je, čo za tie peniaze naozaj dostaneš a čo treba dokúpiť, aby to fungovalo ako tvoja appka.</p>
 <div class="scroll"><table class="cmp stack"><thead><tr><th></th><th style="color:var(--F)">Forendors</th><th style="color:var(--K)">Kajabi Growth</th><th style="color:var(--G)">GoHighLevel Starter</th><th style="color:var(--G)">GoHighLevel ako tvoja appka</th><th class="L" style="color:var(--coral)">Vlastná aplikácia</th></tr></thead><tbody id="cmp"></tbody></table></div>
 <p class="note">„Ako tvoja appka“ znamená: projektov bez limitu, appka pod tvojím menom v App Store a Google Play a AI asistent. To vlastná aplikácia obsahuje v základe. Jednorazový vývoj vlastnej aplikácie tu nie je, ten riešime zvlášť.</p>
+<h3 style="margin-top:32px">Koľko ďalších aplikácií k tomu potrebuješ</h3>
+<p class="sub" style="margin-top:0">Platforma nie je všetko. Ku každej si bežne dokupuješ kalendár, plánovač úloh, fakturáciu, mailing, AI, Canvu a ďalšie. Každá má svoje prihlásenie, svoj paušál a svoju faktúru. Vo vlastnej aplikácii je to všetko v jednom.</p>
+<div class="scroll"><table class="cmp stack"><thead><tr><th></th><th style="color:var(--F)">Forendors</th><th style="color:var(--K)">Kajabi Growth</th><th style="color:var(--G)">GoHighLevel Starter</th><th class="L" style="color:var(--coral)">Vlastná aplikácia</th></tr></thead><tbody id="tools"></tbody></table></div>
+<div class="two" style="margin-top:20px">
+<div class="card" style="background:var(--blush);border:0"><h3 style="margin-top:0">Čo ti pri vlastnej aplikácii odpadá</h3><ul style="margin:0"><li><b>Calendly</b> a podobné: kalendár a rezervácie sú v appke</li><li><b>Asana, Trello</b>: úlohy a kalendár tímu sú v admine</li><li><b>SuperFaktúra, Fakturoid</b>: faktúra sa vystaví sama po platbe</li><li><b>Ecomail, MailerLite</b>: e-maily a sekvencie píše AI agent</li><li><b>ChatGPT</b> zvlášť: AI agent je priamo v appke a pozná tvoje klientky</li><li><b>Canva</b> na bežné príspevky: agent ich pripraví v tvojich farbách a písme</li><li><b>Metricool, Later</b>: agent pripraví plán príspevkov</li><li><b>Zapier, Make</b>: netreba nič prepájať, všetko je v jednom</li></ul></div>
+<div class="card" style="background:var(--bg)"><h3 style="margin-top:0">Čo zostáva</h3><ul style="margin:0"><li><b>Zoom</b> na konzultácie, z neho appka berie prepis</li><li><b>Stripe</b> na pozadí: platobná brána, kam chodia platby; platíš len poplatok z platby, bez paušálu</li><li><b>Účty v App Store a Google Play</b>, ak pôjdeme do obchodov (asi 200 Kč mesačne)</li><li><b>Canvu</b> si môžeš nechať na veľké veci, ako e-booky či prezentácie, na bežné príspevky ju nepotrebuješ</li></ul></div>
+</div>
+<p class="note">Ceny sú orientačné podľa verejných cenníkov týchto nástrojov, pre teba a malý tím (asi 3 ľudia), kurz 22 Kč za dolár. Skutočná suma závisí od počtu ľudí a kontaktov.</p>
 <div class="card alt" style="margin-top:22px"><div class="fig"><svg id="ch" role="img" aria-label="Mesačné náklady podľa počtu predplatiteľov"></svg></div></div>
 <p class="note">Vodorovne: koľko ľudí platí predplatné. Zvisle: koľko Kč z ich platieb mesačne odíde platforme a za platby.</p>
 <h3>Konkrétne čísla pri <span id="pr2">600 Kč</span> mesačne</h3>
@@ -278,7 +286,30 @@ const tot=[0,1,2,3,4].map(i=>R.reduce((s,[,c])=>s+(Array.isArray(c[i])&&typeof c
 const cell=(v,i)=>{const[a,b]=Array.isArray(v)?v:[v,''];return `<td data-l="${CH[i]}"${i===4?' class="L"':''}>${typeof a==='number'?fmt(a):esc(a)}${b?`<small>${esc(b)}</small>`:''}</td>`};
 $('#cmp').innerHTML=R.map(([l,c])=>`<tr><td><b>${l}</b></td>${c.map(cell).join('')}</tr>`).join('')
 +`<tr class="tot"><td>Spolu mesačne</td>${tot.map((t,i)=>`<td data-l="${CH[i]}"${i===4?' class="L"':''}>${fmt(t)}</td>`).join('')}</tr>`
-+`<tr class="dif"><td>Oproti vlastnej aplikácii</td>${tot.map((t,i)=>{const d=t-tot[4];return `<td data-l="${CH[i]}"${i===4?' class="L"':''}>${i===4?'–':`<span class="${d>0?'up':'dn'}">${d>0?'o '+fmt(d)+' viac':'o '+fmt(-d)+' menej'}</span>`}</td>`}).join('')}</tr>`};
++`<tr class="dif"><td>Oproti vlastnej aplikácii</td>${tot.map((t,i)=>{const d=t-tot[4];return `<td data-l="${CH[i]}"${i===4?' class="L"':''}>${i===4?'–':`<span class="${d>0?'up':'dn'}">${d>0?'o '+fmt(d)+' viac':'o '+fmt(-d)+' menej'}</span>`}</td>`}).join('')}</tr>`;
+const TH=['Forendors','Kajabi Growth','GoHighLevel Starter','Vlastná aplikácia'];
+const TL=[['Kalendár a rezervácie','Calendly',[260,260,'v cene','v cene']],
+['Úlohy a kalendár tímu','Asana alebo Trello, 3 ľudia',[730,730,['v cene','úlohy v CRM'],'v cene']],
+['Fakturácia s DPH','SuperFaktúra alebo Fakturoid',[[300,'predplatné faktúruje Forendors, koučing nie'],300,[300,'slovenské faktúry sme nenašli'],'v cene']],
+['Mailing a sekvencie','Ecomail alebo MailerLite',[[1000,'newsletter len pre podporovateľov'],'v cene',['v cene','+ platba za e-maily'],['v cene','AI agent']]],
+['AI asistent','ChatGPT alebo Claude',[440,[440,'Kajabi AI len na texty'],['v cene platformy','započítané vyššie'],['v cene','AI agent pozná tvoje klientky']]],
+['Grafika na príspevky','Canva Pro',[330,330,330,['v cene','agent v tvojom brande']]],
+['Plánovanie príspevkov','Metricool alebo Later',[440,440,['v cene','Social Planner'],['v cene','agent pripraví plán']]],
+['Kurzy s lekciami','napr. eSchool alebo Teachable',[[1000,'Forendors kurzy nemá'],'v cene','v cene','v cene']],
+['Prepojenie nástrojov','Zapier alebo Make',[550,550,['v cene','automatizácie'],['netreba','všetko je v jednom']]],
+['Videohovory','Zoom Pro',[330,330,330,[330,'zostáva, appka z neho berie prepis']]],
+['Platby','Stripe',[['v provízii',''],['Kajabi Payments','poplatok z platby, vyššie'],['Stripe','poplatok z platby, vyššie'],['Stripe','poplatok z platby, vyššie']]]];
+const num=v=>Array.isArray(v)?(typeof v[0]==='number'?v[0]:0):(typeof v==='number'?v:0);
+const tt=[0,1,2,3].map(i=>TL.reduce((s,r)=>s+num(r[2][i]),0));
+const apps=[0,1,2,3].map(i=>1+TL.filter(r=>num(r[2][i])>0).length);
+const plat=[tot[0],tot[1],tot[2],tot[4]];
+const c2=(v,i)=>{const[a,b]=Array.isArray(v)?v:[v,''];return `<td data-l="${TH[i]}"${i===3?' class="L"':''}>${typeof a==='number'?fmt(a):esc(a)}${b?`<small>${esc(b)}</small>`:''}</td>`};
+const sumRow=(l,vals,f,cls)=>`<tr class="${cls}"><td>${l}</td>${vals.map((v,i)=>`<td data-l="${TH[i]}"${i===3?' class="L"':''}>${f(v,i)}</td>`).join('')}</tr>`;
+$('#tools').innerHTML=TL.map(([l,s,c])=>`<tr><td><b>${l}</b><small>${s}</small></td>${c.map(c2).join('')}</tr>`).join('')
++sumRow('Ďalšie aplikácie mesačne',tt,v=>fmt(v),'tot')
++sumRow('Počet aplikácií, kam sa prihlasuješ',apps,(v,i)=>v+(i===3?' (appka a Zoom)':' (platforma + '+(v-1)+')'),'dif')
++sumRow('Platforma + aplikácie spolu<small>pri 100 predplatiteľoch, ako v tabuľke vyššie</small>',tt.map((v,i)=>v+plat[i]),v=>fmt(v),'tot')
++sumRow('Oproti vlastnej aplikácii',tt.map((v,i)=>v+plat[i]),(v,i,)=>{const d=v-(tt[3]+plat[3]);return i===3?'–':`<span class="${d>0?'up':'dn'}">${d>0?'o '+fmt(d)+' viac':'o '+fmt(-d)+' menej'}</span>`},'dif')};
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p=+pr.value;$('#pro').textContent=fmt(p);$('#pr2').textContent=fmt(p);
 drawCmp(p);$('#tb').innerHTML=[20,50,100,150,200].map(n=>{const r=[.15*p*n,4378+.03*p*n,2134+.02*p*n,2000+.02*p*n],lo=Math.min(...r);return `<tr><td class="num">${n}</td><td class="num">${fmt(p*n)}</td>${r.map(v=>`<td class="num"${v===lo?' style="font-weight:800"':''}>${fmt(v)}</td>`).join('')}</tr>`}).join('');
 const N=200,m={l:W<520?58:76,r:W<520?14:150,t:18,b:48},w=W-m.l-m.r,h=H-m.t-m.b;
