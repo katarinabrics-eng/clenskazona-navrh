@@ -66,6 +66,7 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px;margin-bottom:calc(-1*clamp(28px,4vw,56px))}
 .tabs a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:700;background:rgba(255,255,255,.08)}
 .tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600;color:var(--mute)}}
 </style></head><body>
 
 <header class="band top"><div class="in">
@@ -175,9 +176,27 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 </div></section>
 
 <section class="band alt"><div class="in">
+<h2>Appka v mobile: ikonka na ploche, App Store aj Google Play</h2>
+<p class="sub">Z jedného kódu vznikne web aj appky pre iPhone a Android. Odporúčam ísť v dvoch krokoch.</p>
+<div class="gap">
+<div><h3>1. Ikonka na ploche</h3>Prvá verzia ako webová appka (PWA). Klientka si ju pridá na plochu a otvára sa ako appka, s notifikáciami na Androide aj iPhone. Zadarmo, bez schvaľovania, aktualizácie hneď.</div>
+<div><h3>2. Appky v obchodoch</h3>Z toho istého kódu appky do App Store a Google Play, keď je všetko odladené. Navyše zhruba 3 až 5 týždňov vrátane schvaľovania.</div>
+<div><h3>3. Tvoje účty</h3>Appka bude v obchodoch pod tvojím menom alebo firmou, preto si vývojárske účty zakladáš ty. Pomôžeme ti s tým. Najlepšie začať hneď, overenie trvá.</div>
+</div>
+<div class="scroll" style="margin-top:20px"><table class="stack"><thead><tr><th></th><th>Ikonka na ploche</th><th>App Store (iPhone)</th><th>Google Play (Android)</th></tr></thead><tbody>
+<tr><td><b>Cena účtu</b></td><td>0</td><td>$99 ročne</td><td>$25 jednorazovo</td></tr>
+<tr><td><b>Schválenie</b></td><td>netreba</td><td>kontrola Apple, zvyčajne 1 až 3 dni</td><td>pri novom súkromnom účte najprv 14 dní test s 12 testermi; firemný účet to nemá</td></tr>
+<tr><td><b>Notifikácie</b></td><td>áno, na iPhone po pridaní na plochu</td><td>áno</td><td>áno</td></tr>
+<tr><td><b>Nájde ju klientka v obchode</b></td><td>nie, pošleš jej odkaz</td><td>áno</td><td>áno</td></tr>
+<tr><td><b>Čo treba od teba</b></td><td>nič navyše</td><td>firemný účet potrebuje číslo D-U-N-S (zadarmo, vybavenie trvá dni až týždne), zásady ochrany súkromia</td><td>overenie totožnosti alebo firmy</td></tr>
+</tbody></table></div>
+<div class="card" style="margin-top:20px;background:var(--bg)"><h3 style="margin-top:0">Pozor na platby v appkách</h3><p style="margin:0">Apple aj Google chcú, aby sa digitálny obsah predávaný priamo v appke (predplatné komunity, kurzy) platil cez nich, a berú si 15 až 30 %. Koučing 1:1 a živé konzultácie sú výnimka. Preto navrhujeme platby cez web, kde sa platí len poplatok za bránu (~2 %), a v appke sa klientka iba prihlási a používa, čo si kúpila. Pravidlá pre odkazy na platbu mimo appky sa v EÚ a USA menili, pred spustením ich preveríme.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
 <h2>Pár otázok pre teba</h2><p class="sub">Tvoje odpovede nám pomôžu nastaviť rozsah a cenu prvej verzie.</p>
-<ul><li>Čo konkrétne sa ti na Sacred Space páči: forma predplatného, živé vysielania, vedené praxe, komunita?</li><li>Chceš mať vlastnú komunitu s predplatným? Za akú cenu by si ju videla?</li><li>Koľko klientok máš dnes v koučingu a koľko ľudí ti pomáha v tíme?</li><li>Ktoré vzory pracovnej plochy sú pre tvoje klientky najdôležitejšie, napríklad ADHD alebo typy Human Designu?</li><li>Aké darčeky, súťaže či kvízy by si chcela dávať, a ako často?</li><li>Ktoré kurzy už máš hotové a kde ich máš dnes?</li><li>Chceš predávať aj na Slovensku v eurách?</li><li>Aké nástroje dnes používaš na e-maily, kalendár, platby a faktúry?</li></ul>
-<p class="note">Zdroje: forendors.cz (cenník, FAQ, VOP, profil sacred.space), kajabi.com (cenník, coaching, communities, cofounder), 10. 12. 2026. Údaje Kajabi sú z jeho marketingových stránok. Čísla v grafe sú orientačné odhady.</p>
+<ul><li>Čo konkrétne sa ti na Sacred Space páči: forma predplatného, živé vysielania, vedené praxe, komunita?</li><li>Chceš mať vlastnú komunitu s predplatným? Za akú cenu by si ju videla?</li><li>Koľko klientok máš dnes v koučingu a koľko ľudí ti pomáha v tíme?</li><li>Ktoré vzory pracovnej plochy sú pre tvoje klientky najdôležitejšie, napríklad ADHD alebo typy Human Designu?</li><li>Aké darčeky, súťaže či kvízy by si chcela dávať, a ako často?</li><li>Ktoré kurzy už máš hotové a kde ich máš dnes?</li><li>Chceš predávať aj na Slovensku v eurách?</li><li>Máš firmu (s.r.o.), alebo podnikáš ako živnostníčka? Podľa toho založíme účty v App Store a Google Play.</li><li>Aké nástroje dnes používaš na e-maily, kalendár, platby a faktúry?</li></ul>
+<p class="note">Zdroje: forendors.cz (cenník, FAQ, VOP, profil sacred.space), kajabi.com (cenník, coaching, communities, cofounder), 10. 12. 2026. Ceny a pravidlá App Store a Google Play podľa stavu k polovici roka 2026. Údaje Kajabi sú z jeho marketingových stránok. Čísla v grafe sú orientačné odhady.</p>
 </div></section>
 
 <script>{
@@ -185,6 +204,7 @@ const $=s=>document.querySelector(s);
 const rows=[['Predplatné, členstvo',2,2,2],['Slovenčina, čeština, platby v Kč a €',1,0,2,'Forendors: česky, výplata len na český účet'],['Mobilná appka s notifikáciami',2,1,2,'Kajabi: vlastná appka len v Pro'],['Livestreamy, videá, podcast',2,2,2],['Kurzy s lekciami a postupom',0,2,2],['Certifikáty a odznaky',0,1,2,'Kajabi: testy a gamifikácia v komunite'],['Komunita a diskusia',1,2,2,'Forendors: komentáre a Discord'],['Koučing 1:1 a rezervácie',0,2,2],['Hlasovky klientka a koučka',0,1,2,'Kajabi Backstage'],['AI plán zo Zoom prepisu',0,0,2],['Fázy spolupráce, ďalší krok',0,1,2,'Kajabi: upsell po sedení'],['E-maily, lieviky, predajné stránky',1,2,2],['Tímový prehľad, kto čaká na odpoveď',0,1,2],['Pracovná plocha na mieru klientky',0,0,2,'Podľa štýlu práce alebo Human Designu'],['Komunitný chat a profily členov',1,2,2,'Forendors: správy len medzi predplatiteľmi'],['Fakturácia a prehľad financií',1,1,2,'Forendors faktúruje za teba, Kajabi má prehľad tržieb'],['Vlastné e-maily s AI agentom',1,1,2,'Kajabi: AI pomáha s textami'],['Kvízy, hry, súťaže, darčeky',1,1,2,'Forendors: darované predplatné; Kajabi: testy a výzvy v komunite'],['Vlastná značka a doména',0,1,2],['Bez provízie z tržieb',0,2,2]];
 const dot=(v,c)=>`<i class="d d${v} ${c}" aria-label="${['nemá','čiastočne','má'][v]}"></i>`;
 $('#mx').innerHTML=rows.map(([n,f,k,l,s])=>`<tr><td>${n}${s?`<small>${s}</small>`:''}</td><td>${dot(f,'cF')}</td><td>${dot(k,'cK')}</td><td class="L">${dot(l,'cL')}</td></tr>`).join('');
+document.querySelectorAll('table.stack').forEach(t=>{const hd=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(hd[i])c.dataset.l=hd[i]}))});
 const s=$('#ch'),pr=$('#pr');
 const fmt=n=>Math.round(n).toLocaleString('sk-SK')+' Kč';
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p=+pr.value;$('#pro').textContent=fmt(p);$('#pr2').textContent=fmt(p);
