@@ -142,13 +142,14 @@ svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font-size:14px;f
 <div class="scroll"><table style="margin-bottom:18px"><thead><tr><th>Platforma</th><th class="num">Paušál mesačne</th><th class="num">Z každej platby</th><th>Ako sa počíta</th></tr></thead><tbody>
 <tr><td><b style="color:var(--F)">Forendors</b></td><td class="num">0 Kč</td><td class="num">15 %</td><td>Len provízia, platobná brána je v nej</td></tr>
 <tr><td><b style="color:var(--K)">Kajabi Growth</b></td><td class="num">≈ 4 378 Kč</td><td class="num">≈ 3 %</td><td>$199 pri ročnej platbe × 22 Kč, plus poplatok za kartu</td></tr>
+<tr><td><b style="color:var(--G)">GoHighLevel Starter</b></td><td class="num">≈ 2 134 Kč</td><td class="num">≈ 2 %</td><td>$97 × 22 Kč, plus Stripe; e-maily a AI navyše podľa spotreby</td></tr>
 <tr><td><b style="color:var(--coral)">Vlastná aplikácia</b></td><td class="num">≈ 2 000 Kč</td><td class="num">≈ 2 %</td><td>Hosting, e-maily, AI, plus platobná brána; bez jednorazového vývoja</td></tr>
 </tbody></table></div>
 <div class="card alt"><div class="fig"><svg id="ch" role="img" aria-label="Mesačné náklady podľa počtu predplatiteľov"></svg></div></div>
 <p class="note">Vodorovne: koľko ľudí platí predplatné. Zvisle: koľko Kč z ich platieb mesačne odíde platforme a za platby.</p>
 <h3>Konkrétne čísla pri <span id="pr2">600 Kč</span> mesačne</h3>
-<div class="scroll"><table><thead><tr><th class="num">Predplatitelia</th><th class="num">Tržby mesačne</th><th class="num" style="color:var(--F)">Forendors</th><th class="num" style="color:var(--K)">Kajabi Growth</th><th class="num" style="color:var(--coral)">Vlastná</th></tr></thead><tbody id="tb"></tbody></table></div>
-<p class="note">Odhady: kurz 22 Kč za dolár; poplatky za kartu pri Kajabi v ČR a SK nie sú zverejnené, rátam ~3 %. Forendors podľa cenníka 15 % z predplatného. Kajabi a vlastná aplikácia vedia okrem predplatného aj kurzy, koučing a e-maily, Forendors nie.</p>
+<div class="scroll"><table><thead><tr><th class="num">Predplatitelia</th><th class="num">Tržby mesačne</th><th class="num" style="color:var(--F)">Forendors</th><th class="num" style="color:var(--K)">Kajabi Growth</th><th class="num" style="color:var(--G)">GoHighLevel</th><th class="num" style="color:var(--coral)">Vlastná</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">Odhady: kurz 22 Kč za dolár; poplatky za kartu pri Kajabi v ČR a SK nie sú zverejnené, rátam ~3 %. Forendors podľa cenníka 15 % z predplatného. Kajabi, GoHighLevel a vlastná aplikácia vedia okrem predplatného aj kurzy, koučing a e-maily, Forendors nie. GoHighLevel Starter má 3 projekty (podúčty); pri viac projektoch Unlimited ≈ 6 534 Kč, appka pod tvojou značkou ďalších ≈ 10 934 Kč mesačne. E-maily, SMS a AI asistenti sa pri ňom platia navyše podľa spotreby, preto je jeho čiara skôr spodný odhad.</p>
 </div></section>
 
 <section class="band"><div class="in">
@@ -253,9 +254,9 @@ document.querySelectorAll('table.stack').forEach(t=>{const hd=[...t.querySelecto
 const s=$('#ch'),pr=$('#pr');
 const fmt=n=>Math.round(n).toLocaleString('sk-SK')+' Kč';
 const draw=()=>{const W=s.clientWidth,H=s.clientHeight,p=+pr.value;$('#pro').textContent=fmt(p);$('#pr2').textContent=fmt(p);
-$('#tb').innerHTML=[20,50,100,150,200].map(n=>{const r=[.15*p*n,4378+.03*p*n,2000+.02*p*n],lo=Math.min(...r);return `<tr><td class="num">${n}</td><td class="num">${fmt(p*n)}</td>${r.map(v=>`<td class="num"${v===lo?' style="font-weight:800"':''}>${fmt(v)}</td>`).join('')}</tr>`}).join('');
+$('#tb').innerHTML=[20,50,100,150,200].map(n=>{const r=[.15*p*n,4378+.03*p*n,2134+.02*p*n,2000+.02*p*n],lo=Math.min(...r);return `<tr><td class="num">${n}</td><td class="num">${fmt(p*n)}</td>${r.map(v=>`<td class="num"${v===lo?' style="font-weight:800"':''}>${fmt(v)}</td>`).join('')}</tr>`}).join('');
 const N=200,m={l:W<520?58:76,r:W<520?14:150,t:18,b:48},w=W-m.l-m.r,h=H-m.t-m.b;
-const L=[['Forendors',n=>.15*p*n,'var(--F)'],['Kajabi Growth',n=>4378+.03*p*n,'var(--K)'],['Vlastná aplikácia',n=>2000+.02*p*n,'var(--coral)']];
+const L=[['Forendors',n=>.15*p*n,'var(--F)'],['Kajabi Growth',n=>4378+.03*p*n,'var(--K)'],['GoHighLevel',n=>2134+.02*p*n,'var(--G)'],['Vlastná aplikácia',n=>2000+.02*p*n,'var(--coral)']];
 const mx=Math.max(...L.map(l=>l[1](N))),step=mx>20000?10000:5000,top=Math.ceil(mx/step)*step;
 const x=n=>m.l+n/N*w,y=v=>m.t+h-v/top*h;let g='';
 for(let v=0;v<=top;v+=step)g+=`<line x1="${m.l}" x2="${m.l+w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+5}" text-anchor="end">${v.toLocaleString('sk-SK')}</text>`;
@@ -263,7 +264,7 @@ for(let n=0;n<=N;n+=W<520?100:50)g+=`<text x="${x(n)}" y="${H-24}" text-anchor="
 const fk=4378/(.15*p-.03*p);
 if(fk<N)g+=`<line x1="${x(fk)}" x2="${x(fk)}" y1="${m.t}" y2="${m.t+h}" stroke="var(--mute)" stroke-dasharray="3 4"/><text x="${x(fk)+6}" y="${m.t+16}">od ${Math.ceil(fk)} predplatiteľov je Forendors drahší</text>`;
 L.forEach(([n,f,c],i)=>{g+=`<line x1="${x(0)}" y1="${y(f(0))}" x2="${x(N)}" y2="${y(f(N))}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`;
-const ly=y(f(N))+(i===1?-8:i===2?16:0);g+=W<520?'':`<text x="${x(N)+8}" y="${ly+5}" style="fill:${c};font-weight:700">${n}</text>`});
+const ly=y(f(N))+(i===1?-8:i===2?-8:i===3?16:0);g+=W<520?'':`<text x="${x(N)+8}" y="${ly+5}" style="fill:${c};font-weight:700">${n}</text>`});
 g+=`<text x="${m.l+w/2}" y="${H-3}" text-anchor="middle" style="font-size:13px;fill:var(--mute)">počet predplatiteľov</text>`;
 if(W<520)g+=L.map(([n,,c],i)=>`<text x="${m.l+6}" y="${m.t+40+i*18}" style="fill:${c};font-weight:700">${n}</text>`).join('');
 s.innerHTML=g};
